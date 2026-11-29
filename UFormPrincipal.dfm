@@ -32,6 +32,7 @@ object FormPrincipal: TFormPrincipal
       Top = 8
       Width = 73
       Height = 65
+      Hint = 'Clientes'
       Glyph.Data = {
         36300000424D3630000000000000360000002800000040000000400000000100
         18000000000000300000D7010000D70100000000000000000000FFFFFFFFFFFF
@@ -419,6 +420,8 @@ object FormPrincipal: TFormPrincipal
         929089BDBCB8F3F3F2FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+      ParentShowHint = False
+      ShowHint = True
       TabOrder = 0
       OnClick = Clientes1Click
     end
@@ -427,6 +430,7 @@ object FormPrincipal: TFormPrincipal
       Top = 8
       Width = 73
       Height = 65
+      Hint = 'Produtos'
       Glyph.Data = {
         36300000424D3630000000000000360000002800000040000000400000000100
         18000000000000300000D7010000D70100000000000000000000FFFFFFFFFFFF
@@ -814,6 +818,8 @@ object FormPrincipal: TFormPrincipal
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+      ParentShowHint = False
+      ShowHint = True
       TabOrder = 1
     end
     object btforncedores: TBitBtn
@@ -821,6 +827,7 @@ object FormPrincipal: TFormPrincipal
       Top = 8
       Width = 73
       Height = 65
+      Hint = 'Fornecedores'
       Glyph.Data = {
         36300000424D3630000000000000360000002800000040000000400000000100
         18000000000000300000D7010000D70100000000000000000000747A6CC6EF9C
@@ -1208,13 +1215,17 @@ object FormPrincipal: TFormPrincipal
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+      ParentShowHint = False
+      ShowHint = True
       TabOrder = 2
+      OnClick = Fornecedores1Click
     end
     object btpedidos: TBitBtn
       Left = 231
       Top = 8
       Width = 73
       Height = 65
+      Hint = 'Pedidos'
       Glyph.Data = {
         36300000424D3630000000000000360000002800000040000000400000000100
         18000000000000300000D7010000D70100000000000000000000FFFFFFFFFFFF
@@ -1602,6 +1613,8 @@ object FormPrincipal: TFormPrincipal
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+      ParentShowHint = False
+      ShowHint = True
       TabOrder = 3
     end
     object btfinanceiro: TBitBtn
@@ -1609,6 +1622,7 @@ object FormPrincipal: TFormPrincipal
       Top = 8
       Width = 73
       Height = 65
+      Hint = 'Financeiro'
       Glyph.Data = {
         36300000424D3630000000000000360000002800000040000000400000000100
         18000000000000300000D7010000D70100000000000000000000FFFFFFD7F5FC
@@ -1996,6 +2010,8 @@ object FormPrincipal: TFormPrincipal
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
         FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF2F9EFC0
         E1B2B3DBA3A8D5959DD08892CB7A86C56B7CC05E72BC53A3D38E}
+      ParentShowHint = False
+      ShowHint = True
       TabOrder = 4
     end
   end
@@ -2010,6 +2026,16 @@ object FormPrincipal: TFormPrincipal
         Caption = '&Clientes'
         ImageIndex = 10
         OnClick = Clientes1Click
+      end
+      object Fornecedores1: TMenuItem
+        Caption = '&Fornecedores'
+        ImageIndex = 10
+        OnClick = Fornecedores1Click
+      end
+      object Marcas1: TMenuItem
+        Caption = '&Marcas'
+        ImageIndex = 12
+        OnClick = Marcas1Click
       end
       object Produtos1: TMenuItem
         Caption = '&Produtos'

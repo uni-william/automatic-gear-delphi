@@ -1,23 +1,43 @@
 object FormClientes: TFormClientes
   Left = 0
   Top = 0
+  BorderStyle = bsSingle
   Caption = 'Clientes'
   ClientHeight = 763
   ClientWidth = 1001
   Color = clBtnFace
+  CustomTitleBar.Enabled = True
+  CustomTitleBar.Height = 31
+  CustomTitleBar.BackgroundColor = 1277780
+  CustomTitleBar.ForegroundColor = clWhite
+  CustomTitleBar.InactiveBackgroundColor = clWhite
+  CustomTitleBar.InactiveForegroundColor = 10066329
+  CustomTitleBar.ButtonForegroundColor = clWhite
+  CustomTitleBar.ButtonBackgroundColor = 1277780
+  CustomTitleBar.ButtonHoverForegroundColor = 65793
+  CustomTitleBar.ButtonHoverBackgroundColor = 1615470
+  CustomTitleBar.ButtonPressedForegroundColor = 65793
+  CustomTitleBar.ButtonPressedBackgroundColor = 2154130
+  CustomTitleBar.ButtonInactiveForegroundColor = 10066329
+  CustomTitleBar.ButtonInactiveBackgroundColor = clWhite
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -12
   Font.Name = 'Segoe UI'
   Font.Style = []
   FormStyle = fsMDIChild
+  GlassFrame.Enabled = True
+  GlassFrame.Top = 31
+  Position = poScreenCenter
   Visible = True
   WindowState = wsMaximized
+  StyleElements = [seFont, seClient]
+  OnActivate = FormActivate
   OnClose = FormClose
   OnDestroy = FormDestroy
   OnShow = FormShow
   TextHeight = 15
-  object pcClientes: TPageControl
+  object pcPrincipal: TPageControl
     Left = 0
     Top = 0
     Width = 1001
@@ -30,14 +50,15 @@ object FormClientes: TFormClientes
       Caption = 'Listagem'
       object Panel1: TPanel
         Left = 0
-        Top = 0
+        Top = 57
         Width = 993
-        Height = 153
+        Height = 104
         Align = alTop
+        BorderStyle = bsSingle
         TabOrder = 0
         object Label1: TLabel
-          Left = 3
-          Top = 109
+          Left = 10
+          Top = 69
           Width = 29
           Height = 15
           Caption = 'Filtro'
@@ -50,9 +71,9 @@ object FormClientes: TFormClientes
         end
         object rgFiltro: TRadioGroup
           Left = 3
-          Top = 19
-          Width = 502
-          Height = 65
+          Top = 11
+          Width = 214
+          Height = 41
           Caption = 'Pesquisar por'
           Columns = 2
           Font.Charset = DEFAULT_CHARSET
@@ -68,18 +89,113 @@ object FormClientes: TFormClientes
           TabOrder = 0
         end
         object edtFiltro: TEdit
-          Left = 56
-          Top = 105
-          Width = 449
+          Left = 47
+          Top = 65
+          Width = 329
           Height = 23
           CharCase = ecUpperCase
           TabOrder = 1
         end
+        object chAtivos: TCheckBox
+          Left = 232
+          Top = 27
+          Width = 153
+          Height = 17
+          Caption = 'Somente clientes ativos'
+          Checked = True
+          State = cbChecked
+          TabOrder = 2
+        end
+      end
+      object cxGrid1: TcxGrid
+        Left = 0
+        Top = 161
+        Width = 993
+        Height = 569
+        Align = alClient
+        TabOrder = 1
+        ExplicitTop = 153
+        object cxGrid1DBTableView1: TcxGridDBTableView
+          OnDblClick = cxGrid1DBTableView1DblClick
+          DataController.DataSource = DSClientes
+          OptionsData.CancelOnExit = False
+          OptionsData.Deleting = False
+          OptionsData.DeletingConfirmation = False
+          OptionsData.Editing = False
+          OptionsData.Inserting = False
+          OptionsView.GroupByBox = False
+          object cxGrid1DBTableView1ativo: TcxGridDBColumn
+            Caption = 'Ativo'
+            DataBinding.FieldName = 'ativo'
+            PropertiesClassName = 'TcxCheckBoxProperties'
+            Width = 40
+          end
+          object cxGrid1DBTableView1documento: TcxGridDBColumn
+            Caption = 'CPF/CNPJ'
+            DataBinding.FieldName = 'documento'
+            Width = 132
+          end
+          object cxGrid1DBTableView1nome: TcxGridDBColumn
+            Caption = 'Nome'
+            DataBinding.FieldName = 'nome'
+            Width = 500
+          end
+          object cxGrid1DBTableView1logradouro: TcxGridDBColumn
+            Caption = 'Endere'#231'o'
+            DataBinding.FieldName = 'logradouro'
+            Width = 500
+          end
+          object cxGrid1DBTableView1numero: TcxGridDBColumn
+            Caption = 'N'#250'mero'
+            DataBinding.FieldName = 'numero'
+            Width = 80
+          end
+          object cxGrid1DBTableView1bairro: TcxGridDBColumn
+            Caption = 'Bairro'
+            DataBinding.FieldName = 'bairro'
+            Width = 300
+          end
+          object cxGrid1DBTableView1cep: TcxGridDBColumn
+            Caption = 'CEP'
+            DataBinding.FieldName = 'cep'
+            Width = 80
+          end
+          object cxGrid1DBTableView1email: TcxGridDBColumn
+            Caption = 'E-mail'
+            DataBinding.FieldName = 'email'
+            Width = 200
+          end
+          object cxGrid1DBTableView1telefone: TcxGridDBColumn
+            Caption = 'Telefone'
+            DataBinding.FieldName = 'telefone'
+            Width = 100
+          end
+          object cxGrid1DBTableView1tipo_pessoa: TcxGridDBColumn
+            Caption = 'Tipo'
+            DataBinding.FieldName = 'tipo_pessoa'
+            PropertiesClassName = 'TcxLabelProperties'
+            Properties.Alignment.Horz = taCenter
+            Width = 50
+          end
+        end
+        object cxGrid1Level1: TcxGridLevel
+          GridView = cxGrid1DBTableView1
+        end
+      end
+      object Panel2: TPanel
+        Left = 0
+        Top = 0
+        Width = 993
+        Height = 57
+        Align = alTop
+        BevelInner = bvLowered
+        TabOrder = 2
         object btConsultar: TBitBtn
-          Left = 560
-          Top = 100
-          Width = 89
-          Height = 32
+          Left = 2
+          Top = 2
+          Width = 93
+          Height = 53
+          Align = alLeft
           Caption = '&Consultar'
           Default = True
           Font.Charset = DEFAULT_CHARSET
@@ -90,14 +206,15 @@ object FormClientes: TFormClientes
           ImageIndex = 2
           Images = DMPrincipal.ImageList
           ParentFont = False
-          TabOrder = 2
+          TabOrder = 0
           OnClick = btConsultarClick
         end
         object btnNovo: TBitBtn
-          Left = 664
-          Top = 100
-          Width = 89
-          Height = 32
+          Left = 95
+          Top = 2
+          Width = 93
+          Height = 53
+          Align = alLeft
           Caption = '&Novo'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -107,46 +224,14 @@ object FormClientes: TFormClientes
           ImageIndex = 6
           Images = DMPrincipal.ImageList
           ParentFont = False
-          TabOrder = 3
+          TabOrder = 1
           OnClick = btnNovoClick
         end
-        object chAtivos: TCheckBox
-          Left = 536
-          Top = 43
-          Width = 153
-          Height = 17
-          Caption = 'Somente clientes ativos'
-          Checked = True
-          State = cbChecked
-          TabOrder = 4
-        end
-      end
-      object Panel2: TPanel
-        Left = 0
-        Top = 689
-        Width = 993
-        Height = 41
-        Align = alBottom
-        TabOrder = 1
-        object Label14: TLabel
-          Left = 38
-          Top = 4
-          Width = 33
-          Height = 15
-          Caption = 'Ativos'
-        end
-        object Label15: TLabel
-          Left = 39
-          Top = 20
-          Width = 41
-          Height = 15
-          Caption = 'Inativos'
-        end
         object BitBtn1: TBitBtn
-          Left = 905
-          Top = 1
-          Width = 87
-          Height = 39
+          Left = 898
+          Top = 2
+          Width = 93
+          Height = 53
           Align = alRight
           Caption = '&Fechar'
           Font.Charset = DEFAULT_CHARSET
@@ -157,161 +242,7 @@ object FormClientes: TFormClientes
           Kind = bkClose
           NumGlyphs = 2
           ParentFont = False
-          TabOrder = 0
-        end
-        object Panel6: TPanel
-          Left = 17
-          Top = 5
-          Width = 15
-          Height = 13
-          Color = clBlue
-          ParentBackground = False
-          TabOrder = 1
-        end
-        object Panel7: TPanel
-          Left = 17
-          Top = 21
-          Width = 15
-          Height = 13
-          Color = clRed
-          ParentBackground = False
           TabOrder = 2
-        end
-      end
-      object Panel3: TPanel
-        Left = 0
-        Top = 153
-        Width = 993
-        Height = 536
-        Align = alClient
-        TabOrder = 2
-        object dbgClientes: TDBGrid
-          Left = 1
-          Top = 1
-          Width = 991
-          Height = 534
-          Align = alClient
-          DataSource = DSClientes
-          Options = [dgAlwaysShowEditor, dgTitles, dgIndicator, dgRowLines, dgTabs, dgConfirmDelete, dgCancelOnExit, dgTitleClick, dgTitleHotTrack]
-          ReadOnly = True
-          TabOrder = 0
-          TitleFont.Charset = DEFAULT_CHARSET
-          TitleFont.Color = clWindowText
-          TitleFont.Height = -12
-          TitleFont.Name = 'Segoe UI'
-          TitleFont.Style = []
-          OnDrawColumnCell = dbgClientesDrawColumnCell
-          OnDblClick = dbgClientesDblClick
-          Columns = <
-            item
-              Expanded = False
-              FieldName = 'documento'
-              Title.Caption = 'CPF/CNPJ'
-              Title.Font.Charset = DEFAULT_CHARSET
-              Title.Font.Color = clWindowText
-              Title.Font.Height = -12
-              Title.Font.Name = 'Segoe UI'
-              Title.Font.Style = [fsBold]
-              Width = 100
-              Visible = True
-            end
-            item
-              Expanded = False
-              FieldName = 'nome'
-              Title.Caption = 'Nome'
-              Title.Font.Charset = DEFAULT_CHARSET
-              Title.Font.Color = clWindowText
-              Title.Font.Height = -12
-              Title.Font.Name = 'Segoe UI'
-              Title.Font.Style = [fsBold]
-              Width = 400
-              Visible = True
-            end
-            item
-              Expanded = False
-              FieldName = 'logradouro'
-              Title.Caption = 'Logradouro'
-              Title.Font.Charset = DEFAULT_CHARSET
-              Title.Font.Color = clWindowText
-              Title.Font.Height = -12
-              Title.Font.Name = 'Segoe UI'
-              Title.Font.Style = [fsBold]
-              Width = 500
-              Visible = True
-            end
-            item
-              Expanded = False
-              FieldName = 'numero'
-              Title.Caption = 'N'#250'mero'
-              Title.Font.Charset = DEFAULT_CHARSET
-              Title.Font.Color = clWindowText
-              Title.Font.Height = -12
-              Title.Font.Name = 'Segoe UI'
-              Title.Font.Style = [fsBold]
-              Width = 60
-              Visible = True
-            end
-            item
-              Expanded = False
-              FieldName = 'bairro'
-              Title.Caption = 'Bairro'
-              Title.Font.Charset = DEFAULT_CHARSET
-              Title.Font.Color = clWindowText
-              Title.Font.Height = -12
-              Title.Font.Name = 'Segoe UI'
-              Title.Font.Style = [fsBold]
-              Width = 300
-              Visible = True
-            end
-            item
-              Expanded = False
-              FieldName = 'cep'
-              Title.Caption = 'CEP'
-              Title.Font.Charset = DEFAULT_CHARSET
-              Title.Font.Color = clWindowText
-              Title.Font.Height = -12
-              Title.Font.Name = 'Segoe UI'
-              Title.Font.Style = [fsBold]
-              Width = 120
-              Visible = True
-            end
-            item
-              Expanded = False
-              FieldName = 'email'
-              ReadOnly = False
-              Title.Caption = 'E-mail'
-              Title.Font.Charset = DEFAULT_CHARSET
-              Title.Font.Color = clWindowText
-              Title.Font.Height = -12
-              Title.Font.Name = 'Segoe UI'
-              Title.Font.Style = [fsBold]
-              Width = 200
-              Visible = True
-            end
-            item
-              Expanded = False
-              FieldName = 'telefone'
-              Title.Caption = 'Telefone'
-              Title.Font.Charset = DEFAULT_CHARSET
-              Title.Font.Color = clWindowText
-              Title.Font.Height = -12
-              Title.Font.Name = 'Segoe UI'
-              Title.Font.Style = [fsBold]
-              Width = 100
-              Visible = True
-            end
-            item
-              Expanded = False
-              FieldName = 'tipo_pessoa'
-              Title.Alignment = taCenter
-              Title.Caption = 'Tipo'
-              Title.Font.Charset = DEFAULT_CHARSET
-              Title.Font.Color = clWindowText
-              Title.Font.Height = -12
-              Title.Font.Name = 'Segoe UI'
-              Title.Font.Style = [fsBold]
-              Visible = True
-            end>
         end
       end
     end
@@ -326,10 +257,10 @@ object FormClientes: TFormClientes
       ParentFont = False
       object Panel4: TPanel
         Left = 0
-        Top = 0
+        Top = 58
         Width = 993
-        Height = 641
-        Align = alTop
+        Height = 672
+        Align = alClient
         TabOrder = 0
         object Label2: TLabel
           Left = 82
@@ -677,16 +608,18 @@ object FormClientes: TFormClientes
       end
       object Panel5: TPanel
         Left = 0
-        Top = 641
+        Top = 0
         Width = 993
-        Height = 89
-        Align = alClient
+        Height = 58
+        Align = alTop
+        BorderStyle = bsSingle
         TabOrder = 1
         object btSalvar: TBitBtn
-          Left = 48
-          Top = 24
+          Left = 1
+          Top = 1
           Width = 98
-          Height = 41
+          Height = 52
+          Align = alLeft
           Caption = '&Salvar'
           ImageIndex = 3
           Images = DMPrincipal.ImageList
@@ -694,21 +627,24 @@ object FormClientes: TFormClientes
           OnClick = btSalvarClick
         end
         object btVoltar: TBitBtn
-          Left = 262
-          Top = 24
+          Left = 197
+          Top = 1
           Width = 98
-          Height = 41
+          Height = 52
+          Align = alLeft
           Caption = '&Voltar'
           ImageIndex = 4
           Images = DMPrincipal.ImageList
           TabOrder = 1
           OnClick = btVoltarClick
+          ExplicitLeft = 190
         end
         object btNovo: TBitBtn
-          Left = 155
-          Top = 24
+          Left = 99
+          Top = 1
           Width = 98
-          Height = 41
+          Height = 52
+          Align = alLeft
           Caption = '&Novo'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -722,10 +658,11 @@ object FormClientes: TFormClientes
           OnClick = btNovoClick
         end
         object BitBtn2: TBitBtn
-          Left = 370
-          Top = 24
+          Left = 890
+          Top = 1
           Width = 98
-          Height = 41
+          Height = 52
+          Align = alRight
           Caption = '&Fechar'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -743,7 +680,7 @@ object FormClientes: TFormClientes
   object DSClientes: TDataSource
     DataSet = QClientes
     Left = 452
-    Top = 238
+    Top = 342
   end
   object QClientes: TFDQuery
     Connection = DMPrincipal.ConPostgres
@@ -757,8 +694,8 @@ object FormClientes: TFormClientes
       '  and (nome like :pnome or :pnome is null)'
       '  and (ativo =:pativo or :pativo is null)'
       'order by nome')
-    Left = 372
-    Top = 238
+    Left = 396
+    Top = 342
     ParamData = <
       item
         Name = 'PDOCUMENTO'

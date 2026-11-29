@@ -8,25 +8,24 @@ uses
   Vcl.Buttons, Data.DB, Vcl.Grids, Vcl.DBGrids, FireDAC.Stan.Intf,
   FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
   FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
-  FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.Mask;
+  FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.Mask, cxGraphics, cxControls,
+  cxLookAndFeels, cxLookAndFeelPainters, cxStyles, cxDBData, cxGridLevel,
+  cxClasses, cxGridCustomView, cxGridCustomTableView, cxGridTableView,
+  cxGridDBTableView, cxGrid, cxCheckBox, cxCustomData, cxFilter, cxData,
+  cxDataStorage, cxEdit, cxNavigator, dxDateRanges, dxScrollbarAnnotations,
+  cxLabel;
 
 type
   TFormClientes = class(TForm)
-    pcClientes: TPageControl;
+    pcPrincipal: TPageControl;
     tsListagem: TTabSheet;
     tsCadastro: TTabSheet;
     Panel1: TPanel;
     Label1: TLabel;
     rgFiltro: TRadioGroup;
     edtFiltro: TEdit;
-    Panel2: TPanel;
-    Panel3: TPanel;
-    BitBtn1: TBitBtn;
     DSClientes: TDataSource;
-    dbgClientes: TDBGrid;
     QClientes: TFDQuery;
-    btConsultar: TBitBtn;
-    btnNovo: TBitBtn;
     Panel4: TPanel;
     Label2: TLabel;
     lblId: TLabel;
@@ -48,39 +47,51 @@ type
     cbEstado: TComboBox;
     Label11: TLabel;
     edtDataCadastro: TDateTimePicker;
-    Panel5: TPanel;
     chAtivo: TCheckBox;
-    btSalvar: TBitBtn;
-    btVoltar: TBitBtn;
     insertSQL: TFDCommand;
     updaSQL: TFDCommand;
     Label12: TLabel;
     edtEmail: TEdit;
     Label13: TLabel;
     edtTelefone: TEdit;
-    btNovo: TBitBtn;
     chAtivos: TCheckBox;
-    Panel6: TPanel;
-    Panel7: TPanel;
-    Label14: TLabel;
-    Label15: TLabel;
     Label16: TLabel;
     rbFisica: TRadioButton;
     rbJuridica: TRadioButton;
+    Panel5: TPanel;
+    btSalvar: TBitBtn;
+    btVoltar: TBitBtn;
+    btNovo: TBitBtn;
     BitBtn2: TBitBtn;
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
-    procedure FormDestroy(Sender: TObject);
+    cxGrid1: TcxGrid;
+    cxGrid1DBTableView1: TcxGridDBTableView;
+    cxGrid1DBTableView1ativo: TcxGridDBColumn;
+    cxGrid1DBTableView1documento: TcxGridDBColumn;
+    cxGrid1DBTableView1nome: TcxGridDBColumn;
+    cxGrid1DBTableView1logradouro: TcxGridDBColumn;
+    cxGrid1DBTableView1numero: TcxGridDBColumn;
+    cxGrid1DBTableView1bairro: TcxGridDBColumn;
+    cxGrid1DBTableView1cep: TcxGridDBColumn;
+    cxGrid1DBTableView1email: TcxGridDBColumn;
+    cxGrid1DBTableView1telefone: TcxGridDBColumn;
+    cxGrid1DBTableView1tipo_pessoa: TcxGridDBColumn;
+    cxGrid1Level1: TcxGridLevel;
+    Panel2: TPanel;
+    btConsultar: TBitBtn;
+    btnNovo: TBitBtn;
+    BitBtn1: TBitBtn;
     procedure btConsultarClick(Sender: TObject);
     procedure btnNovoClick(Sender: TObject);
     procedure btVoltarClick(Sender: TObject);
     procedure btSalvarClick(Sender: TObject);
     procedure btNovoClick(Sender: TObject);
-    procedure dbgClientesDblClick(Sender: TObject);
-    procedure dbgClientesDrawColumnCell(Sender: TObject; const Rect: TRect;
-      DataCol: Integer; Column: TColumn; State: TGridDrawState);
     procedure FormShow(Sender: TObject);
     procedure rbFisicaClick(Sender: TObject);
     procedure rbJuridicaClick(Sender: TObject);
+    procedure cxGrid1DBTableView1DblClick(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure FormDestroy(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
   private
     { Private declarations }
     procedure novoCliente;
@@ -126,7 +137,7 @@ end;
 
 procedure TFormClientes.btnNovoClick(Sender: TObject);
 begin
-  pcClientes.ActivePage := tsCadastro;
+  pcPrincipal.ActivePage := tsCadastro;
   novoCliente;
 end;
 
@@ -147,7 +158,7 @@ end;
 procedure TFormClientes.btVoltarClick(Sender: TObject);
 begin
   QClientes.Close;
-  pcClientes.ActivePage := tsListagem;
+  pcPrincipal.ActivePage := tsListagem;
   novoCliente;
 end;
 
@@ -180,25 +191,19 @@ begin
     chAtivo.Checked := QClientes.FieldByName('ativo').AsBoolean;
     edtEmail.Text := QClientes.FieldByName('email').AsString;
     edtTelefone.Text := QClientes.FieldByName('telefone').AsString;
-    pcClientes.ActivePage := tsCadastro;
+    pcPrincipal.ActivePage := tsCadastro;
   end;
 end;
 
-procedure TFormClientes.dbgClientesDblClick(Sender: TObject);
+procedure TFormClientes.cxGrid1DBTableView1DblClick(Sender: TObject);
 begin
   carregarCliente;
 end;
 
-procedure TFormClientes.dbgClientesDrawColumnCell(Sender: TObject;
-  const Rect: TRect; DataCol: Integer; Column: TColumn; State: TGridDrawState);
+procedure TFormClientes.FormActivate(Sender: TObject);
 begin
-  if QClientes.FieldByName('ativo').AsBoolean then
-    dbgClientes.Canvas.Font.Color := clBlue
-  else
-    dbgClientes.Canvas.Font.Color := clRed;
-
-  dbgClientes.DefaultDrawColumnCell(
-    Rect, DataCol, Column, State);
+  if WindowState <> wsMaximized then
+    WindowState := wsMaximized;
 end;
 
 procedure TFormClientes.FormClose(Sender: TObject; var Action: TCloseAction);
