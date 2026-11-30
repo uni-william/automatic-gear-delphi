@@ -88,6 +88,8 @@ type
     procedure btNovoClick(Sender: TObject);
     procedure btVoltarClick(Sender: TObject);
     procedure FormActivate(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure FormDestroy(Sender: TObject);
   private
     { Private declarations }
     procedure novoFornecedor;
@@ -223,6 +225,17 @@ procedure TFormFornecedores.FormActivate(Sender: TObject);
 begin
   if WindowState <> wsMaximized then
     WindowState := wsMaximized;
+end;
+
+procedure TFormFornecedores.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+  Action := caFree;
+end;
+
+procedure TFormFornecedores.FormDestroy(Sender: TObject);
+begin
+  FormFornecedores := nil;
 end;
 
 procedure TFormFornecedores.inserirFornecedor;

@@ -7,7 +7,8 @@ uses
   UFormClientes in 'UFormClientes.pas' {FormClientes},
   UUltils in 'UUltils.pas',
   UFormMarcas in 'UFormMarcas.pas' {FormMarcas},
-  UFormFornecedores in 'UFormFornecedores.pas' {FormFornecedores};
+  UFormFornecedores in 'UFormFornecedores.pas' {FormFornecedores},
+  UFormProdutos in 'UFormProdutos.pas' {FormProdutos};
 
 {$R *.res}
 

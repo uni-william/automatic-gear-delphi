@@ -14,6 +14,8 @@ object FormFornecedores: TFormFornecedores
   Visible = True
   WindowState = wsMaximized
   OnActivate = FormActivate
+  OnClose = FormClose
+  OnDestroy = FormDestroy
   TextHeight = 15
   object pcPrincipal: TPageControl
     Left = 0

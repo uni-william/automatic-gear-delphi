@@ -821,6 +821,7 @@ object FormPrincipal: TFormPrincipal
       ParentShowHint = False
       ShowHint = True
       TabOrder = 1
+      OnClick = Produtos1Click
     end
     object btforncedores: TBitBtn
       Left = 83
@@ -2040,6 +2041,7 @@ object FormPrincipal: TFormPrincipal
       object Produtos1: TMenuItem
         Caption = '&Produtos'
         ImageIndex = 12
+        OnClick = Produtos1Click
       end
       object N1: TMenuItem
         Caption = '-'
@@ -2056,6 +2058,12 @@ object FormPrincipal: TFormPrincipal
       object Pedidos1: TMenuItem
         Caption = '&Pedidos'
         ImageIndex = 9
+      end
+      object Entradadeprodutos1: TMenuItem
+        Caption = '&Entrada de produtos'
+      end
+      object Inventrio1: TMenuItem
+        Caption = '&Invent'#225'rio'
       end
     end
   end

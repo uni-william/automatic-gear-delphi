@@ -8,16 +8,16 @@ object FormClientes: TFormClientes
   Color = clBtnFace
   CustomTitleBar.Enabled = True
   CustomTitleBar.Height = 31
-  CustomTitleBar.BackgroundColor = 1277780
+  CustomTitleBar.BackgroundColor = 10254907
   CustomTitleBar.ForegroundColor = clWhite
   CustomTitleBar.InactiveBackgroundColor = clWhite
   CustomTitleBar.InactiveForegroundColor = 10066329
   CustomTitleBar.ButtonForegroundColor = clWhite
-  CustomTitleBar.ButtonBackgroundColor = 1277780
+  CustomTitleBar.ButtonBackgroundColor = 10254907
   CustomTitleBar.ButtonHoverForegroundColor = 65793
-  CustomTitleBar.ButtonHoverBackgroundColor = 1615470
+  CustomTitleBar.ButtonHoverBackgroundColor = 12161609
   CustomTitleBar.ButtonPressedForegroundColor = 65793
-  CustomTitleBar.ButtonPressedBackgroundColor = 2154130
+  CustomTitleBar.ButtonPressedBackgroundColor = 13348470
   CustomTitleBar.ButtonInactiveForegroundColor = 10066329
   CustomTitleBar.ButtonInactiveBackgroundColor = clWhite
   Font.Charset = DEFAULT_CHARSET
@@ -114,7 +114,6 @@ object FormClientes: TFormClientes
         Height = 569
         Align = alClient
         TabOrder = 1
-        ExplicitTop = 153
         object cxGrid1DBTableView1: TcxGridDBTableView
           OnDblClick = cxGrid1DBTableView1DblClick
           DataController.DataSource = DSClientes
@@ -637,7 +636,6 @@ object FormClientes: TFormClientes
           Images = DMPrincipal.ImageList
           TabOrder = 1
           OnClick = btVoltarClick
-          ExplicitLeft = 190
         end
         object btNovo: TBitBtn
           Left = 99

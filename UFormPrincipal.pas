@@ -25,10 +25,13 @@ type
     btfinanceiro: TBitBtn;
     Marcas1: TMenuItem;
     Fornecedores1: TMenuItem;
+    Entradadeprodutos1: TMenuItem;
+    Inventrio1: TMenuItem;
     procedure Clientes1Click(Sender: TObject);
     procedure N2Click(Sender: TObject);
     procedure Marcas1Click(Sender: TObject);
     procedure Fornecedores1Click(Sender: TObject);
+    procedure Produtos1Click(Sender: TObject);
   private
     { Private declarations }
   public
@@ -42,7 +45,7 @@ implementation
 
 {$R *.dfm}
 
-uses UFormClientes, UDMPrincipal, UFormMarcas, UFormFornecedores;
+uses UFormClientes, UDMPrincipal, UFormMarcas, UFormFornecedores, UFormProdutos;
 
 procedure TFormPrincipal.Clientes1Click(Sender: TObject);
 begin
@@ -78,6 +81,16 @@ end;
 procedure TFormPrincipal.N2Click(Sender: TObject);
 begin
 Application.Terminate;
+end;
+
+procedure TFormPrincipal.Produtos1Click(Sender: TObject);
+begin
+  if not Assigned(FormProdutos) then
+    FormProdutos := TFormProdutos.Create(Self);
+
+  FormProdutos.Show;
+  FormProdutos.BringToFront;
+  FormProdutos.SetFocus;
 end;
 
 end.
