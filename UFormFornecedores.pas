@@ -261,7 +261,7 @@ begin
   else
     insertSQL.ParamByName('ppessoa').AsString := 'J';
   insertSQL.Execute;
-  lblId.Caption := uuid;
+  lblId.Caption := Copy(uuid, 2, 36);
   ShowMessage('Fornecedor salvo com sucesso!');
 
 end;

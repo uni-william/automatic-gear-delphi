@@ -2,7 +2,7 @@ object FormProdutos: TFormProdutos
   Left = 0
   Top = 0
   Caption = 'Produtos'
-  ClientHeight = 658
+  ClientHeight = 662
   ClientWidth = 1069
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
@@ -22,23 +22,24 @@ object FormProdutos: TFormProdutos
     Left = 0
     Top = 0
     Width = 1069
-    Height = 658
+    Height = 662
     ActivePage = tsListagem
     Align = alClient
     Style = tsFlatButtons
     TabOrder = 0
+    ExplicitHeight = 658
     object tsListagem: TTabSheet
       Caption = 'Listagem'
       object gridProdutos: TcxGrid
         Left = 0
         Top = 184
         Width = 1061
-        Height = 441
+        Height = 445
         Align = alClient
         TabOrder = 0
-        ExplicitLeft = 600
-        ExplicitTop = 344
+        ExplicitHeight = 441
         object gridProdutosDBTableView1: TcxGridDBTableView
+          OnDblClick = gridProdutosDBTableView1DblClick
           DataController.DataSource = DSProdutos
           OptionsData.CancelOnExit = False
           OptionsData.Deleting = False
@@ -70,7 +71,8 @@ object FormProdutos: TFormProdutos
           object gridProdutosDBTableView1markup: TcxGridDBColumn
             Caption = 'Markup %'
             DataBinding.FieldName = 'markup'
-            PropertiesClassName = 'TcxLabelProperties'
+            PropertiesClassName = 'TcxCurrencyEditProperties'
+            Properties.DisplayFormat = '0.00;-0.00'
             Width = 67
           end
           object gridProdutosDBTableView1preco_venda: TcxGridDBColumn
@@ -146,6 +148,7 @@ object FormProdutos: TFormProdutos
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 1
+          OnClick = btnNovoClick
         end
         object BitBtn1: TBitBtn
           Left = 966
@@ -303,6 +306,7 @@ object FormProdutos: TFormProdutos
           ImageIndex = 3
           Images = DMPrincipal.ImageList
           TabOrder = 0
+          OnClick = btSalvarClick
         end
         object btVoltar: TBitBtn
           Left = 197
@@ -314,6 +318,7 @@ object FormProdutos: TFormProdutos
           ImageIndex = 4
           Images = DMPrincipal.ImageList
           TabOrder = 1
+          OnClick = btVoltarClick
         end
         object btNovo: TBitBtn
           Left = 99
@@ -331,6 +336,7 @@ object FormProdutos: TFormProdutos
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 2
+          OnClick = btNovoClick
         end
         object BitBtn2: TBitBtn
           Left = 958
@@ -354,10 +360,10 @@ object FormProdutos: TFormProdutos
         Left = 0
         Top = 58
         Width = 1061
-        Height = 567
+        Height = 571
         Align = alClient
         TabOrder = 1
-        ExplicitTop = 61
+        ExplicitHeight = 567
         object Label2: TLabel
           Left = 106
           Top = 40
@@ -372,10 +378,11 @@ object FormProdutos: TFormProdutos
           ParentFont = False
         end
         object lblId: TLabel
-          Left = 106
+          Left = 139
           Top = 40
-          Width = 4
-          Height = 17
+          Width = 334
+          Height = 15
+          AutoSize = False
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -13
@@ -389,32 +396,6 @@ object FormProdutos: TFormProdutos
           Width = 63
           Height = 17
           Caption = 'Descri'#231#227'o:'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clWindowText
-          Font.Height = -13
-          Font.Name = 'Segoe UI'
-          Font.Style = [fsBold]
-          ParentFont = False
-        end
-        object Label11: TLabel
-          Left = 1
-          Top = 603
-          Width = 96
-          Height = 17
-          Caption = 'Cadastrado em:'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clWindowText
-          Font.Height = -13
-          Font.Name = 'Segoe UI'
-          Font.Style = [fsBold]
-          ParentFont = False
-        end
-        object Label13: TLabel
-          Left = 43
-          Top = 572
-          Width = 57
-          Height = 17
-          Caption = 'Telefone:'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -13
@@ -538,18 +519,6 @@ object FormProdutos: TFormProdutos
           CharCase = ecUpperCase
           TabOrder = 2
         end
-        object edtDataCadastro: TDateTimePicker
-          Left = 112
-          Top = 599
-          Width = 161
-          Height = 25
-          Date = 46347.00000000000000000
-          Format = 'dd/MM/yyyy HH:mm:ss'
-          Time = 46347.00000000000000000
-          DateMode = dmUpDown
-          Enabled = False
-          TabOrder = 5
-        end
         object chAtivo: TCheckBox
           Left = 77
           Top = 464
@@ -565,15 +534,7 @@ object FormProdutos: TFormProdutos
           Font.Style = [fsBold]
           ParentFont = False
           State = cbChecked
-          TabOrder = 6
-        end
-        object edtTelefone: TEdit
-          Left = 112
-          Top = 569
-          Width = 225
-          Height = 25
-          CharCase = ecUpperCase
-          TabOrder = 7
+          TabOrder = 5
         end
         object cbFornecedor: TcxLookupComboBox
           Left = 136
@@ -621,7 +582,7 @@ object FormProdutos: TFormProdutos
           Top = 319
           TabStop = False
           Properties.ReadOnly = True
-          TabOrder = 8
+          TabOrder = 6
           Width = 145
         end
         object edtEstoqueMinimo: TEdit
@@ -630,7 +591,7 @@ object FormProdutos: TFormProdutos
           Width = 121
           Height = 25
           NumbersOnly = True
-          TabOrder = 9
+          TabOrder = 7
         end
       end
     end
@@ -693,8 +654,8 @@ object FormProdutos: TFormProdutos
     Connection = DMPrincipal.ConPostgres
     SQL.Strings = (
       
-        'select p.id, p.descricao, f.nome as forncedor, m.descricao as ma' +
-        'rca, p.preco_compra, p.markup,'
+        'select p.id, p.descricao, p.fornecedor_id, f.nome as forncedor, ' +
+        'p.marca_id, m.descricao as marca, p.preco_compra, p.markup,'
       
         '      (p.preco_compra + p.preco_compra * p.markup/100) as preco_' +
         'venda,'
@@ -794,5 +755,132 @@ object FormProdutos: TFormProdutos
     DataSet = QMarca
     Left = 788
     Top = 294
+  end
+  object insertSQL: TFDCommand
+    Connection = DMPrincipal.ConPostgres
+    CommandText.Strings = (
+      'insert into produtos'
+      
+        '(id, marca_id, fornecedor_id, descricao, preco_compra, markup, q' +
+        'td_estoque, qtd_estoque_minimo, ativo)'
+      'values'
+      
+        '(:pid, :pmarca_id, :pfornecedor_id, :pdescricao, :ppreco_compra,' +
+        ' :pmarkup, 0, :pqtd_estoque_minimo, :pativo)')
+    ParamData = <
+      item
+        Name = 'PID'
+        DataType = ftGuid
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PMARCA_ID'
+        DataType = ftGuid
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PFORNECEDOR_ID'
+        DataType = ftGuid
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PDESCRICAO'
+        DataType = ftString
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PPRECO_COMPRA'
+        DataType = ftFloat
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PMARKUP'
+        DataType = ftFloat
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PQTD_ESTOQUE_MINIMO'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PATIVO'
+        DataType = ftBoolean
+        ParamType = ptInput
+        Value = Null
+      end>
+    Left = 772
+    Top = 462
+  end
+  object updaSQL: TFDCommand
+    Connection = DMPrincipal.ConPostgres
+    CommandText.Strings = (
+      'update produtos set'
+      'fornecedor_id =:pfornecedor_id,'
+      'marca_id =:pmarca_id,'
+      'descricao =:pdescricao,'
+      'preco_compra =:ppreco_compra,'
+      'markup =:pmarkup,'
+      'qtd_estoque_minimo =:pqtd_estoque_minimo,'
+      'ativo =:pativo'
+      'where id =:pid')
+    ParamData = <
+      item
+        Name = 'PFORNECEDOR_ID'
+        DataType = ftGuid
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PMARCA_ID'
+        DataType = ftGuid
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PDESCRICAO'
+        DataType = ftString
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PPRECO_COMPRA'
+        DataType = ftFloat
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PMARKUP'
+        DataType = ftFloat
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PQTD_ESTOQUE_MINIMO'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PATIVO'
+        DataType = ftBoolean
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PID'
+        DataType = ftGuid
+        ParamType = ptInput
+        Value = Null
+      end>
+    Left = 844
+    Top = 462
   end
 end
