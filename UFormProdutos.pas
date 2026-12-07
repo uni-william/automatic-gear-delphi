@@ -103,6 +103,9 @@ type
     procedure btVoltarClick(Sender: TObject);
     procedure gridProdutosDBTableView1DblClick(Sender: TObject);
     procedure btSalvarClick(Sender: TObject);
+    procedure gridProdutosDBTableView1CustomDrawCell(
+      Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+      AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
   private
     { Private declarations }
     procedure novoProduto;
@@ -123,7 +126,7 @@ implementation
 
 {$R *.dfm}
 
-uses UDMPrincipal, UUltils;
+uses UDMPrincipal, UUltils, UFormInventarios;
 
 
 
@@ -190,6 +193,20 @@ begin
   QPesqMarcas.Open;
   QFornecedor.Open;
   QMarca.Open;
+end;
+
+procedure TFormProdutos.gridProdutosDBTableView1CustomDrawCell(
+  Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+  AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
+begin
+  if AViewInfo.Item = gridProdutosDBTableView1qtd_estoque then
+  begin
+    if AViewInfo.GridRecord.Values[gridProdutosDBTableView1qtd_estoque.Index] <=
+       AViewInfo.GridRecord.Values[gridProdutosDBTableView1qtd_estoque_minimo.Index] then
+      ACanvas.Font.Color := clRed
+    else
+      ACanvas.Font.Color := clBlue;
+  end;
 end;
 
 procedure TFormProdutos.gridProdutosDBTableView1DblClick(Sender: TObject);
@@ -287,6 +304,22 @@ begin
   lblId.Caption := Copy(uuid, 2, 36);
   alterarCorQtdEstoque;
   ShowMessage('Produto salvo com sucesso!');
+  if MessageDlg('Quando um produto novo é criado, o mesmo não possui estoque. É recomendado que se faça um inventário para ajustar o estoque inicial. Você deseja fazer esse invetário?', mtWarning, [mbYes, mbNo], 0) = mrYes then
+  begin
+    if not Assigned(FormInventarios) then
+      FormInventarios := TFormInventarios.Create(Self);
+    FormInventarios.Show;
+    FormInventarios.uuidProduto := uuid;
+    FormInventarios.QProdutos.Close;
+    FormInventarios.QProdutos.Open;
+    FormInventarios.inserirItemInventario;
+    FormInventarios.uuidProduto := '';
+    FormInventarios.pcPrincipal.ActivePage := FormInventarios.tsMovo;
+    FormInventarios.BringToFront;
+    FormInventarios.SetFocus;
+
+  end;
+
 
 end;
 

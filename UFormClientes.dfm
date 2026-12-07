@@ -8,16 +8,16 @@ object FormClientes: TFormClientes
   Color = clBtnFace
   CustomTitleBar.Enabled = True
   CustomTitleBar.Height = 31
-  CustomTitleBar.BackgroundColor = 688208
+  CustomTitleBar.BackgroundColor = 491098
   CustomTitleBar.ForegroundColor = clWhite
   CustomTitleBar.InactiveBackgroundColor = clWhite
   CustomTitleBar.InactiveForegroundColor = 10066329
   CustomTitleBar.ButtonForegroundColor = clWhite
-  CustomTitleBar.ButtonBackgroundColor = 688208
+  CustomTitleBar.ButtonBackgroundColor = 491098
   CustomTitleBar.ButtonHoverForegroundColor = 65793
-  CustomTitleBar.ButtonHoverBackgroundColor = 895083
+  CustomTitleBar.ButtonHoverBackgroundColor = 632953
   CustomTitleBar.ButtonPressedForegroundColor = 65793
-  CustomTitleBar.ButtonPressedBackgroundColor = 1238160
+  CustomTitleBar.ButtonPressedBackgroundColor = 845220
   CustomTitleBar.ButtonInactiveForegroundColor = 10066329
   CustomTitleBar.ButtonInactiveBackgroundColor = clWhite
   Font.Charset = DEFAULT_CHARSET
@@ -202,7 +202,7 @@ object FormClientes: TFormClientes
           Font.Height = -12
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
-          ImageIndex = 2
+          ImageIndex = 3
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 0
@@ -220,7 +220,7 @@ object FormClientes: TFormClientes
           Font.Height = -12
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
-          ImageIndex = 6
+          ImageIndex = 7
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 1
@@ -620,7 +620,7 @@ object FormClientes: TFormClientes
           Height = 52
           Align = alLeft
           Caption = '&Salvar'
-          ImageIndex = 3
+          ImageIndex = 1
           Images = DMPrincipal.ImageList
           TabOrder = 0
           OnClick = btSalvarClick
@@ -632,7 +632,7 @@ object FormClientes: TFormClientes
           Height = 52
           Align = alLeft
           Caption = '&Voltar'
-          ImageIndex = 4
+          ImageIndex = 5
           Images = DMPrincipal.ImageList
           TabOrder = 1
           OnClick = btVoltarClick
@@ -649,7 +649,7 @@ object FormClientes: TFormClientes
           Font.Height = -12
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
-          ImageIndex = 6
+          ImageIndex = 7
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 2

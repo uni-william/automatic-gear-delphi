@@ -182,7 +182,7 @@ object FormFornecedores: TFormFornecedores
           Font.Height = -12
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
-          ImageIndex = 2
+          ImageIndex = 3
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 0
@@ -200,7 +200,7 @@ object FormFornecedores: TFormFornecedores
           Font.Height = -12
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
-          ImageIndex = 6
+          ImageIndex = 7
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 1
@@ -600,7 +600,7 @@ object FormFornecedores: TFormFornecedores
           Height = 52
           Align = alLeft
           Caption = '&Salvar'
-          ImageIndex = 3
+          ImageIndex = 1
           Images = DMPrincipal.ImageList
           TabOrder = 0
           OnClick = btSalvarClick
@@ -612,7 +612,7 @@ object FormFornecedores: TFormFornecedores
           Height = 52
           Align = alLeft
           Caption = '&Voltar'
-          ImageIndex = 4
+          ImageIndex = 5
           Images = DMPrincipal.ImageList
           TabOrder = 1
           OnClick = btVoltarClick
@@ -629,7 +629,7 @@ object FormFornecedores: TFormFornecedores
           Font.Height = -12
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
-          ImageIndex = 6
+          ImageIndex = 7
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 2

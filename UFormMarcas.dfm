@@ -44,7 +44,7 @@ object FormMarcas: TFormMarcas
       Height = 57
       Align = alLeft
       Caption = '&Remover'
-      ImageIndex = 1
+      ImageIndex = 2
       Images = DMPrincipal.ImageList
       TabOrder = 2
       OnClick = btSalvarClick
@@ -61,7 +61,7 @@ object FormMarcas: TFormMarcas
       Font.Height = -12
       Font.Name = 'Segoe UI'
       Font.Style = [fsBold]
-      ImageIndex = 6
+      ImageIndex = 7
       Images = DMPrincipal.ImageList
       ParentFont = False
       TabOrder = 0
@@ -91,7 +91,7 @@ object FormMarcas: TFormMarcas
       Height = 57
       Align = alLeft
       Caption = '&Salvar'
-      ImageIndex = 3
+      ImageIndex = 1
       Images = DMPrincipal.ImageList
       TabOrder = 1
       OnClick = BitBtn1Click
@@ -105,7 +105,6 @@ object FormMarcas: TFormMarcas
     Align = alTop
     BevelInner = bvLowered
     TabOrder = 0
-    ExplicitTop = 67
     object Label1: TLabel
       Left = 11
       Top = 12

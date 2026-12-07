@@ -27,7 +27,6 @@ object FormProdutos: TFormProdutos
     Align = alClient
     Style = tsFlatButtons
     TabOrder = 0
-    ExplicitHeight = 658
     object tsListagem: TTabSheet
       Caption = 'Listagem'
       object gridProdutos: TcxGrid
@@ -37,9 +36,9 @@ object FormProdutos: TFormProdutos
         Height = 445
         Align = alClient
         TabOrder = 0
-        ExplicitHeight = 441
         object gridProdutosDBTableView1: TcxGridDBTableView
           OnDblClick = gridProdutosDBTableView1DblClick
+          OnCustomDrawCell = gridProdutosDBTableView1CustomDrawCell
           DataController.DataSource = DSProdutos
           OptionsData.CancelOnExit = False
           OptionsData.Deleting = False
@@ -126,7 +125,7 @@ object FormProdutos: TFormProdutos
           Font.Height = -12
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
-          ImageIndex = 2
+          ImageIndex = 3
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 0
@@ -144,7 +143,7 @@ object FormProdutos: TFormProdutos
           Font.Height = -12
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
-          ImageIndex = 6
+          ImageIndex = 7
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 1
@@ -303,7 +302,7 @@ object FormProdutos: TFormProdutos
           Height = 52
           Align = alLeft
           Caption = '&Salvar'
-          ImageIndex = 3
+          ImageIndex = 1
           Images = DMPrincipal.ImageList
           TabOrder = 0
           OnClick = btSalvarClick
@@ -315,7 +314,7 @@ object FormProdutos: TFormProdutos
           Height = 52
           Align = alLeft
           Caption = '&Voltar'
-          ImageIndex = 4
+          ImageIndex = 5
           Images = DMPrincipal.ImageList
           TabOrder = 1
           OnClick = btVoltarClick
@@ -332,7 +331,7 @@ object FormProdutos: TFormProdutos
           Font.Height = -12
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
-          ImageIndex = 6
+          ImageIndex = 7
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 2
@@ -363,7 +362,6 @@ object FormProdutos: TFormProdutos
         Height = 571
         Align = alClient
         TabOrder = 1
-        ExplicitHeight = 567
         object Label2: TLabel
           Left = 106
           Top = 40

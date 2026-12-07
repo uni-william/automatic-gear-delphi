@@ -8,7 +8,9 @@ uses
   UUltils in 'UUltils.pas',
   UFormMarcas in 'UFormMarcas.pas' {FormMarcas},
   UFormFornecedores in 'UFormFornecedores.pas' {FormFornecedores},
-  UFormProdutos in 'UFormProdutos.pas' {FormProdutos};
+  UFormProdutos in 'UFormProdutos.pas' {FormProdutos},
+  UFormInventarios in 'UFormInventarios.pas' {FormInventarios},
+  UFormPedidos in 'UFormPedidos.pas' {FormPedidos};
 
 {$R *.res}
 
