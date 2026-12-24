@@ -208,6 +208,10 @@
             <Form>FormLancDespesa</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="UFormFluxoCaixa.pas">
+            <Form>FormFluxoCaixa</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

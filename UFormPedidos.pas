@@ -520,6 +520,7 @@ begin
         end;
       atualizarStatusPedido(uuidPedido, AGUARDANDO);
       carregarPedidoPagamento(uuidPedido);
+      cbFormas.KeyValue := 1;
       edtValorPagar.Value := calcularValorPagar;
       pcPrincipal.ActivePage := tsPagamento;
     end;

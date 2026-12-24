@@ -315,7 +315,8 @@ object FormPerfilPermissao: TFormPerfilPermissao
     SQL.Strings = (
       'select * from perfil_permissao pp'
       'inner join permissoes p on pp.permissao_id = p.id'
-      'where pp.perfil_id =:pperfil_id')
+      'where pp.perfil_id =:pperfil_id'
+      'order by p.id')
     Left = 420
     Top = 254
     ParamData = <

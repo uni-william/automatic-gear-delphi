@@ -22,7 +22,8 @@ uses
   UFormPerfilPermissao in 'UFormPerfilPermissao.pas' {FormPerfilPermissao},
   UFormLogin in 'UFormLogin.pas' {FormLogin},
   UFormDespsas in 'UFormDespsas.pas' {FormDespsas},
-  UFormLancDespesa in 'UFormLancDespesa.pas' {FormLancDespesa};
+  UFormLancDespesa in 'UFormLancDespesa.pas' {FormLancDespesa},
+  UFormFluxoCaixa in 'UFormFluxoCaixa.pas' {FormFluxoCaixa};
 
 {$R *.res}
 

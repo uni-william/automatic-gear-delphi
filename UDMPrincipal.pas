@@ -54,6 +54,7 @@ type
       DESPESA_SALVAR = 29;
       LANCAMENTO_DESPESA_VISUALIZAR = 30;
       LANCAMENTO_DESPESA_SALVAR = 31;
+      FLUXO_CAIXA_VISUALIZAR = 32;
 
     function login(sEmail, sPassword : String) : Integer;
     procedure carregarPermissoes(iUser : Integer);

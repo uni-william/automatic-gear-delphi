@@ -62,13 +62,13 @@ type
     QDespesas: TFDQuery;
     DSDespesas: TDataSource;
     Label3: TLabel;
-    DBText3: TDBText;
     Label4: TLabel;
-    DBText4: TDBText;
     QReceitasdescricao: TWideMemoField;
     QReceitasvalor: TFMTBCDField;
     QDespesasdescricao: TWideMemoField;
     QDespesasvalor: TFMTBCDField;
+    lblReceitas: TLabel;
+    lblDespesas: TLabel;
     procedure FormActivate(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormDestroy(Sender: TObject);
@@ -80,6 +80,7 @@ type
       var ADone: Boolean);
   private
     { Private declarations }
+    procedure carregarFluxoCaixa;
   public
     { Public declarations }
   end;
@@ -93,6 +94,32 @@ implementation
 
 uses UDMPrincipal;
 
+procedure TFormDashBoard.carregarFluxoCaixa;
+var
+  receitas, despesas : Double;
+begin
+  receitas := 0; despesas := 0;
+  QReceitas.Close;
+  QReceitas.Open;
+  while not QReceitas.Eof do
+  begin
+    receitas := receitas + QReceitas.FieldByName('valor').AsFloat;
+    QReceitas.Next;
+  end;
+  QDespesas.Close;
+  QDespesas.Open;
+  while not QDespesas.Eof do
+  begin
+    despesas := despesas + QDespesas.FieldByName('valor').AsFloat;
+    QDespesas.Next;
+  end;
+  QReceitas.Close;
+  QDespesas.Close;
+  lblReceitas.Caption := FormatFloat('"R$" #,##0.00', receitas);
+  lblDespesas.Caption := FormatFloat('"R$" #,##0.00', despesas);
+
+end;
+
 procedure TFormDashBoard.FormActivate(Sender: TObject);
 begin
   if WindowState <> wsMaximized then
@@ -103,10 +130,7 @@ begin
   QVendasDoDia.Open;
   QContasReceber.Close;
   QContasReceber.Open;
-  QReceitas.Close;
-  QReceitas.Open;
-  QDespesas.Close;
-  QDespesas.Open;
+  carregarFluxoCaixa;
 
 end;
 

@@ -3,7 +3,7 @@ object FormDashBoard: TFormDashBoard
   Top = 0
   Caption = 'DashBoard'
   ClientHeight = 737
-  ClientWidth = 1080
+  ClientWidth = 1187
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -20,7 +20,7 @@ object FormDashBoard: TFormDashBoard
   object GridPanel1: TGridPanel
     Left = 0
     Top = 0
-    Width = 1080
+    Width = 1187
     Height = 737
     Align = alClient
     ColumnCollection = <
@@ -66,21 +66,24 @@ object FormDashBoard: TFormDashBoard
       end>
     TabOrder = 0
     OnDblClick = GridPanel1DblClick
+    ExplicitWidth = 1080
     object Panel1: TPanel
       Left = 1
       Top = 1
-      Width = 539
+      Width = 592
       Height = 368
       Align = alClient
       TabOrder = 0
       OnClick = Panel1Click
+      ExplicitWidth = 539
       object gridEstoqueBaixo: TcxGrid
         Left = 1
         Top = 20
-        Width = 537
+        Width = 590
         Height = 347
         Align = alClient
         TabOrder = 0
+        ExplicitWidth = 537
         object tableEstoqueBaixo: TcxGridDBTableView
           OnDblClick = GridPanel1DblClick
           DataController.DataSource = DSEstoqueBaixo
@@ -117,7 +120,7 @@ object FormDashBoard: TFormDashBoard
       object Panel3: TPanel
         Left = 1
         Top = 1
-        Width = 537
+        Width = 590
         Height = 19
         Align = alTop
         Caption = 'Produtos com estoque baixo'
@@ -130,16 +133,19 @@ object FormDashBoard: TFormDashBoard
         ParentBackground = False
         ParentFont = False
         TabOrder = 1
+        ExplicitWidth = 537
       end
     end
     object Panel2: TPanel
-      Left = 540
+      Left = 593
       Top = 1
-      Width = 539
+      Width = 593
       Height = 368
       Align = alClient
       TabOrder = 1
       OnDblClick = GridPanel1DblClick
+      ExplicitLeft = 540
+      ExplicitWidth = 539
       object Label1: TLabel
         Left = 168
         Top = 98
@@ -169,7 +175,7 @@ object FormDashBoard: TFormDashBoard
       object DBText1: TDBText
         Left = 292
         Top = 98
-        Width = 256
+        Width = 285
         Height = 65
         Alignment = taRightJustify
         DataField = 'total'
@@ -184,7 +190,7 @@ object FormDashBoard: TFormDashBoard
       object DBText2: TDBText
         Left = 363
         Top = 167
-        Width = 185
+        Width = 214
         Height = 65
         Alignment = taRightJustify
         DataField = 'qtd'
@@ -199,7 +205,7 @@ object FormDashBoard: TFormDashBoard
       object Panel4: TPanel
         Left = 1
         Top = 1
-        Width = 537
+        Width = 591
         Height = 19
         Align = alTop
         Caption = 'Vendas do dia'
@@ -212,19 +218,21 @@ object FormDashBoard: TFormDashBoard
         ParentBackground = False
         ParentFont = False
         TabOrder = 0
+        ExplicitWidth = 537
       end
     end
     object Panel5: TPanel
       Left = 1
       Top = 369
-      Width = 539
+      Width = 592
       Height = 367
       Align = alClient
       TabOrder = 2
+      ExplicitWidth = 539
       object Panel6: TPanel
         Left = 1
         Top = 1
-        Width = 537
+        Width = 590
         Height = 19
         Align = alTop
         Caption = 
@@ -239,15 +247,16 @@ object FormDashBoard: TFormDashBoard
         ParentBackground = False
         ParentFont = False
         TabOrder = 0
+        ExplicitWidth = 537
       end
       object gridContasReceber: TcxGrid
         Left = 1
         Top = 20
-        Width = 537
+        Width = 590
         Height = 346
         Align = alClient
         TabOrder = 1
-        ExplicitTop = 26
+        ExplicitWidth = 537
         object tableContasReceber: TcxGridDBTableView
           OnDblClick = GridPanel1DblClick
           OnCustomDrawCell = tableContasReceberCustomDrawCell
@@ -290,13 +299,15 @@ object FormDashBoard: TFormDashBoard
       end
     end
     object Panel7: TPanel
-      Left = 540
+      Left = 593
       Top = 369
-      Width = 539
+      Width = 593
       Height = 367
       Align = alClient
       TabOrder = 3
       OnDblClick = GridPanel1DblClick
+      ExplicitLeft = 540
+      ExplicitWidth = 539
       object Label3: TLabel
         Left = 96
         Top = 106
@@ -305,21 +316,6 @@ object FormDashBoard: TFormDashBoard
         Caption = 'Receitas:'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
-        Font.Height = -48
-        Font.Name = 'Segoe UI'
-        Font.Style = []
-        ParentFont = False
-      end
-      object DBText3: TDBText
-        Left = 292
-        Top = 106
-        Width = 256
-        Height = 65
-        Alignment = taRightJustify
-        DataField = 'valor'
-        DataSource = DSReceitas
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlue
         Font.Height = -48
         Font.Name = 'Segoe UI'
         Font.Style = []
@@ -338,14 +334,29 @@ object FormDashBoard: TFormDashBoard
         Font.Style = []
         ParentFont = False
       end
-      object DBText4: TDBText
-        Left = 292
-        Top = 210
-        Width = 256
+      object lblReceitas: TLabel
+        Left = 296
+        Top = 106
+        Width = 281
         Height = 65
         Alignment = taRightJustify
-        DataField = 'valor'
-        DataSource = DSDespesas
+        AutoSize = False
+        Caption = 'R$ 0,00'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlue
+        Font.Height = -48
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+      end
+      object lblDespesas: TLabel
+        Left = 296
+        Top = 210
+        Width = 281
+        Height = 65
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = 'R$ 0,00'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clRed
         Font.Height = -48
@@ -356,7 +367,7 @@ object FormDashBoard: TFormDashBoard
       object Panel8: TPanel
         Left = 1
         Top = 1
-        Width = 537
+        Width = 591
         Height = 19
         Align = alTop
         Caption = 'Fluxo de caixa do m'#234's'
@@ -369,6 +380,7 @@ object FormDashBoard: TFormDashBoard
         ParentBackground = False
         ParentFont = False
         TabOrder = 0
+        ExplicitWidth = 537
       end
     end
   end
@@ -536,7 +548,14 @@ object FormDashBoard: TFormDashBoard
       '  where e.data_entrada >= DATE_TRUNC('#39'month'#39', CURRENT_DATE)'
       
         '  and e.data_entrada < DATE_TRUNC('#39'month'#39', CURRENT_DATE) + INTER' +
-        'VAL '#39'1 month'#39)
+        'VAL '#39'1 month'#39
+      'union'
+      'select '#39'Despesas'#39' descricao, coalesce(sum(dl.valor), 0) valor'
+      'from despesas_lancamentos dl'
+      '  where dl.data >= DATE_TRUNC('#39'month'#39', CURRENT_DATE)'
+      
+        '  and dl.data < DATE_TRUNC('#39'month'#39', CURRENT_DATE) + INTERVAL '#39'1 ' +
+        'month'#39)
     Left = 612
     Top = 501
     object QDespesasdescricao: TWideMemoField

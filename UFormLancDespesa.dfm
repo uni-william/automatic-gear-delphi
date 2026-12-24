@@ -26,8 +26,6 @@ object FormLancDespesa: TFormLancDespesa
     ActivePage = tsPesq
     Align = alClient
     TabOrder = 0
-    ExplicitWidth = 624
-    ExplicitHeight = 433
     object tsPesq: TTabSheet
       Caption = 'Listagem'
       object Panel2: TPanel
@@ -38,8 +36,6 @@ object FormLancDespesa: TFormLancDespesa
         Align = alTop
         BevelInner = bvLowered
         TabOrder = 0
-        ExplicitTop = 8
-        ExplicitWidth = 616
         object btConsultar: TBitBtn
           Left = 2
           Top = 2
@@ -75,6 +71,7 @@ object FormLancDespesa: TFormLancDespesa
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 1
+          OnClick = btnNovoClick
         end
         object BitBtn1: TBitBtn
           Left = 894
@@ -92,7 +89,6 @@ object FormLancDespesa: TFormLancDespesa
           NumGlyphs = 2
           ParentFont = False
           TabOrder = 2
-          ExplicitLeft = 521
         end
       end
       object Panel1: TPanel
@@ -102,45 +98,43 @@ object FormLancDespesa: TFormLancDespesa
         Height = 82
         Align = alTop
         TabOrder = 1
-        ExplicitLeft = 2
-        ExplicitTop = 61
         object Label1: TLabel
           Left = 43
           Top = 47
-          Width = 47
+          Width = 40
           Height = 21
           Caption = 'In'#237'cio:'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -16
           Font.Name = 'Segoe UI'
-          Font.Style = [fsBold]
+          Font.Style = []
           ParentFont = False
         end
         object Label3: TLabel
           Left = 278
           Top = 47
-          Width = 32
+          Width = 29
           Height = 21
           Caption = 'Fim:'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -16
           Font.Name = 'Segoe UI'
-          Font.Style = [fsBold]
+          Font.Style = []
           ParentFont = False
         end
         object Label5: TLabel
           Left = 5
           Top = 17
-          Width = 85
+          Width = 82
           Height = 17
           Caption = 'Tipo despesa:'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -13
           Font.Name = 'Segoe UI'
-          Font.Style = [fsBold]
+          Font.Style = []
           ParentFont = False
         end
         object dtInicio: TcxDateEdit
@@ -186,10 +180,8 @@ object FormLancDespesa: TFormLancDespesa
         Font.Style = []
         ParentFont = False
         TabOrder = 2
-        ExplicitTop = 122
-        ExplicitWidth = 1081
-        ExplicitHeight = 592
         object table: TcxGridDBTableView
+          OnDblClick = tableDblClick
           DataController.DataSource = DSLancDespesas
           OptionsData.CancelOnExit = False
           OptionsData.Deleting = False
@@ -203,12 +195,18 @@ object FormLancDespesa: TFormLancDespesa
           end
           object tabledata: TcxGridDBColumn
             DataBinding.FieldName = 'data'
+            Width = 83
           end
           object tabledespesa: TcxGridDBColumn
             DataBinding.FieldName = 'despesa'
+            Width = 300
           end
           object tableobs: TcxGridDBColumn
             DataBinding.FieldName = 'obs'
+            Width = 400
+          end
+          object tablevalor: TcxGridDBColumn
+            DataBinding.FieldName = 'valor'
           end
         end
         object level: TcxGridLevel
@@ -219,6 +217,58 @@ object FormLancDespesa: TFormLancDespesa
     object tsCad: TTabSheet
       Caption = 'Lan'#231'amento'
       ImageIndex = 1
+      object Label2: TLabel
+        Left = 10
+        Top = 98
+        Width = 82
+        Height = 17
+        Caption = 'Tipo despesa:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+      end
+      object Label4: TLabel
+        Left = 539
+        Top = 98
+        Width = 30
+        Height = 17
+        Caption = 'Data:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+      end
+      object Label6: TLabel
+        Left = 59
+        Top = 163
+        Width = 33
+        Height = 17
+        Caption = 'Valor:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+      end
+      object Label7: TLabel
+        Left = 19
+        Top = 219
+        Width = 73
+        Height = 17
+        Caption = 'Observa'#231#227'o:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+      end
       object Panel3: TPanel
         Left = 0
         Top = 0
@@ -227,7 +277,6 @@ object FormLancDespesa: TFormLancDespesa
         Align = alTop
         BorderStyle = bsSingle
         TabOrder = 0
-        ExplicitTop = 8
         object BitBtn3: TBitBtn
           Left = 886
           Top = 1
@@ -261,6 +310,7 @@ object FormLancDespesa: TFormLancDespesa
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 1
+          OnClick = btSalvarClick
         end
         object btNovo: TBitBtn
           Left = 99
@@ -278,7 +328,7 @@ object FormLancDespesa: TFormLancDespesa
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 2
-          ExplicitLeft = 152
+          OnClick = btNovoClick
         end
         object btVoltar: TBitBtn
           Left = 290
@@ -296,7 +346,7 @@ object FormLancDespesa: TFormLancDespesa
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 3
-          ExplicitLeft = 506
+          OnClick = btVoltarClick
         end
         object btExcluir: TBitBtn
           Left = 197
@@ -314,10 +364,67 @@ object FormLancDespesa: TFormLancDespesa
           Images = DMPrincipal.ImageList
           ParentFont = False
           TabOrder = 4
-          ExplicitLeft = 217
-          ExplicitTop = 2
-          ExplicitHeight = 53
+          OnClick = btExcluirClick
         end
+      end
+      object cbDespesa: TDBLookupComboBox
+        Left = 104
+        Top = 94
+        Width = 345
+        Height = 25
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        KeyField = 'id'
+        ListField = 'descricao'
+        ListSource = DSDespesas
+        ParentFont = False
+        TabOrder = 1
+      end
+      object dtData: TcxDateEdit
+        Left = 584
+        Top = 94
+        ParentFont = False
+        Properties.SaveTime = False
+        Properties.ShowTime = False
+        Style.Font.Charset = DEFAULT_CHARSET
+        Style.Font.Color = clWindowText
+        Style.Font.Height = -13
+        Style.Font.Name = 'Segoe UI'
+        Style.Font.Style = []
+        Style.IsFontAssigned = True
+        TabOrder = 2
+        Width = 109
+      end
+      object edtValor: TcxCurrencyEdit
+        Left = 104
+        Top = 159
+        ParentFont = False
+        Style.Font.Charset = DEFAULT_CHARSET
+        Style.Font.Color = clWindowText
+        Style.Font.Height = -13
+        Style.Font.Name = 'Segoe UI'
+        Style.Font.Style = []
+        Style.IsFontAssigned = True
+        TabOrder = 3
+        Width = 121
+      end
+      object mmObs: TcxMemo
+        Left = 101
+        Top = 219
+        ParentFont = False
+        Properties.CharCase = ecUpperCase
+        Style.Font.Charset = DEFAULT_CHARSET
+        Style.Font.Color = clWindowText
+        Style.Font.Height = -13
+        Style.Font.Name = 'Segoe UI'
+        Style.Font.Style = []
+        Style.IsFontAssigned = True
+        TabOrder = 4
+        Height = 126
+        Width = 348
       end
     end
   end
@@ -325,15 +432,17 @@ object FormLancDespesa: TFormLancDespesa
     BeforeOpen = QLancDespesasBeforeOpen
     Connection = DMPrincipal.ConPostgres
     SQL.Strings = (
-      'select l.id, l.data, d.descricao despesa, l.obs'
+      
+        'select l.id, l.data, l.despesa_id, d.descricao despesa, l.valor,' +
+        ' l.obs'
       
         'from despesas_lancamentos l inner join despesas d on l.despesa_i' +
         'd = d.id'
       'where (l.data >= :pdataIni or :pdataIni is null)'
       '  and (l.data <= :pdataFim or :pdataFim is null)'
       '  and (l.despesa_id =:pdespesa_id or :pdespesa_id is null)')
-    Left = 644
-    Top = 365
+    Left = 740
+    Top = 205
     ParamData = <
       item
         Name = 'PDATAINI'
@@ -378,11 +487,23 @@ object FormLancDespesa: TFormLancDespesa
       Origin = 'obs'
       Size = 255
     end
+    object QLancDespesasvalor: TBCDField
+      DisplayLabel = 'Valor'
+      FieldName = 'valor'
+      Origin = 'valor'
+      currency = True
+      Precision = 12
+      Size = 2
+    end
+    object QLancDespesasdespesa_id: TIntegerField
+      FieldName = 'despesa_id'
+      Origin = 'despesa_id'
+    end
   end
   object DSLancDespesas: TDataSource
     DataSet = QLancDespesas
-    Left = 716
-    Top = 366
+    Left = 836
+    Top = 205
   end
   object QPesqDespesa: TFDQuery
     Connection = DMPrincipal.ConPostgres
@@ -390,8 +511,8 @@ object FormLancDespesa: TFormLancDespesa
       'select id, descricao'
       'from despesas'
       'order by descricao')
-    Left = 516
-    Top = 93
+    Left = 508
+    Top = 165
     object QPesqDespesaid: TIntegerField
       FieldName = 'id'
       Origin = 'id'
@@ -406,7 +527,131 @@ object FormLancDespesa: TFormLancDespesa
   end
   object DSPesqDespesa: TDataSource
     DataSet = QPesqDespesa
-    Left = 564
-    Top = 94
+    Left = 556
+    Top = 165
+  end
+  object QDespesas: TFDQuery
+    Connection = DMPrincipal.ConPostgres
+    SQL.Strings = (
+      'select id, descricao'
+      'from despesas'
+      'order by descricao')
+    Left = 500
+    Top = 205
+    object IntegerField1: TIntegerField
+      FieldName = 'id'
+      Origin = 'id'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object WideStringField1: TWideStringField
+      DisplayLabel = 'Despesa'
+      FieldName = 'descricao'
+      Origin = 'descricao'
+      Size = 100
+    end
+  end
+  object DSDespesas: TDataSource
+    DataSet = QDespesas
+    Left = 580
+    Top = 206
+  end
+  object insertSQL: TFDCommand
+    Connection = DMPrincipal.ConPostgres
+    CommandText.Strings = (
+      'insert into despesas_lancamentos'
+      '(id, despesa_id, data, valor, obs)'
+      'values'
+      '(:pid, :pdespesa_id, :pdata, :pvalor, :pobs)')
+    ParamData = <
+      item
+        Name = 'PID'
+        DataType = ftGuid
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PDESPESA_ID'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PDATA'
+        DataType = ftDate
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PVALOR'
+        DataType = ftFloat
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'POBS'
+        DataType = ftString
+        ParamType = ptInput
+        Value = Null
+      end>
+    Left = 532
+    Top = 389
+  end
+  object updateSQL: TFDCommand
+    Connection = DMPrincipal.ConPostgres
+    CommandText.Strings = (
+      'update despesas_lancamentos'
+      'set despesa_id =:pdespesa_id, '
+      '    data =:pdata,'
+      '    valor =:pvalor, '
+      '    obs =:pobs'
+      'where id =:pid')
+    ParamData = <
+      item
+        Name = 'PDESPESA_ID'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PDATA'
+        DataType = ftDate
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PVALOR'
+        DataType = ftFloat
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'POBS'
+        DataType = ftString
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PID'
+        DataType = ftGuid
+        ParamType = ptInput
+        Value = Null
+      end>
+    Left = 636
+    Top = 389
+  end
+  object deleteSQL: TFDCommand
+    Connection = DMPrincipal.ConPostgres
+    CommandText.Strings = (
+      'delete from despesas_lancamentos'
+      'where id =:pid')
+    ParamData = <
+      item
+        Name = 'PID'
+        DataType = ftGuid
+        ParamType = ptInput
+        Value = Null
+      end>
+    Left = 756
+    Top = 389
   end
 end

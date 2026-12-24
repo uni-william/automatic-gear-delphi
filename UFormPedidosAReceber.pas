@@ -76,6 +76,15 @@ type
     updaSQL: TFDCommand;
     btConfirma: TBitBtn;
     chkApagar: TCheckBox;
+    QContasReceberdata_pagamento: TDateField;
+    QContasRecebervalor_pago: TBCDField;
+    gridTablePedidosdata_pagamento: TcxGridDBColumn;
+    gridTablePedidosvalor_pago: TcxGridDBColumn;
+    Label9: TLabel;
+    DBEdit7: TDBEdit;
+    Label10: TLabel;
+    DBEdit8: TDBEdit;
+    rgData: TRadioGroup;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormDestroy(Sender: TObject);
     procedure FormActivate(Sender: TObject);
@@ -184,9 +193,19 @@ begin
   if cbCliente.EditValue <> (Null) then
     QContasReceber.ParamByName('pid').Value := cbCliente.EditValue;
   if dtInicio.Text <> EmptyStr then
-    QContasReceber.ParamByName('pdtini').AsDate := dtInicio.Date;
+  begin
+    if rgData.ItemIndex = 0 then
+      QContasReceber.ParamByName('pdtinipre').AsDate := dtInicio.Date
+    else
+      QContasReceber.ParamByName('pdtinipag').AsDate := dtInicio.Date;
+  end;
   if dtFim.Text <> EmptyStr then
-    QContasReceber.ParamByName('pdtfim').AsDate := dtFim.Date;
+  begin
+    if rgData.ItemIndex = 0 then
+      QContasReceber.ParamByName('pdtfimpre').AsDate := dtFim.Date
+    else
+      QContasReceber.ParamByName('pdtfimpag').AsDate := dtFim.Date;
+  end;
   if chkApagar.Checked then
     QContasReceber.ParamByName('PAPAGAR').AsBoolean := True;
 end;

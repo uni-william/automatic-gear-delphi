@@ -62,10 +62,24 @@ object FormPedidosAReceber: TFormPedidosAReceber
   end
   object Label8: TLabel
     Left = 57
-    Top = 632
+    Top = 695
     Width = 45
     Height = 15
     Caption = 'Situa'#231#227'o'
+  end
+  object Label9: TLabel
+    Left = 14
+    Top = 633
+    Width = 88
+    Height = 15
+    Caption = 'Data pagamento'
+  end
+  object Label10: TLabel
+    Left = 46
+    Top = 662
+    Width = 56
+    Height = 15
+    Caption = 'Valor pago'
   end
   object Panel2: TPanel
     Left = 0
@@ -234,6 +248,25 @@ object FormPedidosAReceber: TFormPedidosAReceber
       ParentFont = False
       TabOrder = 4
     end
+    object rgData: TRadioGroup
+      Left = 624
+      Top = 61
+      Width = 273
+      Height = 44
+      Caption = 'Por'
+      Columns = 2
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -12
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ItemIndex = 0
+      Items.Strings = (
+        'Data prevista'
+        'Data pagamento')
+      ParentFont = False
+      TabOrder = 5
+    end
   end
   object gridPedidos: TcxGrid
     Left = 0
@@ -271,6 +304,7 @@ object FormPedidosAReceber: TFormPedidosAReceber
       object gridTablePedidosdata_pedido: TcxGridDBColumn
         Caption = 'Data pedido'
         DataBinding.FieldName = 'data_pedido'
+        Width = 89
       end
       object gridTablePedidosvalor_total: TcxGridDBColumn
         Caption = 'Total pedido'
@@ -296,6 +330,15 @@ object FormPedidosAReceber: TFormPedidosAReceber
         DataBinding.FieldName = 'valor_pagar'
         Width = 100
       end
+      object gridTablePedidosdata_pagamento: TcxGridDBColumn
+        Caption = 'Data pagamento'
+        DataBinding.FieldName = 'data_pagamento'
+        Width = 112
+      end
+      object gridTablePedidosvalor_pago: TcxGridDBColumn
+        Caption = 'Valor pago'
+        DataBinding.FieldName = 'valor_pago'
+      end
       object gridTablePedidossituacao: TcxGridDBColumn
         Caption = 'Situa'#231#227'o'
         DataBinding.FieldName = 'situacao'
@@ -308,11 +351,12 @@ object FormPedidosAReceber: TFormPedidosAReceber
   end
   object DBMemo1: TDBMemo
     Left = 120
-    Top = 628
+    Top = 691
     Width = 159
     Height = 22
     DataField = 'situacao'
     DataSource = DSContasReceber
+    ReadOnly = True
     TabOrder = 3
   end
   object DBEdit1: TDBEdit
@@ -322,6 +366,7 @@ object FormPedidosAReceber: TFormPedidosAReceber
     Height = 23
     DataField = 'nome'
     DataSource = DSContasReceber
+    ReadOnly = True
     TabOrder = 4
   end
   object DBEdit2: TDBEdit
@@ -331,6 +376,7 @@ object FormPedidosAReceber: TFormPedidosAReceber
     Height = 23
     DataField = 'data_pedido'
     DataSource = DSContasReceber
+    ReadOnly = True
     TabOrder = 5
   end
   object DBEdit3: TDBEdit
@@ -340,6 +386,7 @@ object FormPedidosAReceber: TFormPedidosAReceber
     Height = 23
     DataField = 'data_prevista'
     DataSource = DSContasReceber
+    ReadOnly = True
     TabOrder = 6
   end
   object DBEdit4: TDBEdit
@@ -349,6 +396,7 @@ object FormPedidosAReceber: TFormPedidosAReceber
     Height = 23
     DataField = 'valor_total'
     DataSource = DSContasReceber
+    ReadOnly = True
     TabOrder = 7
   end
   object DBEdit5: TDBEdit
@@ -358,6 +406,7 @@ object FormPedidosAReceber: TFormPedidosAReceber
     Height = 23
     DataField = 'valor_pagar'
     DataSource = DSContasReceber
+    ReadOnly = True
     TabOrder = 8
   end
   object DBEdit6: TDBEdit
@@ -367,6 +416,7 @@ object FormPedidosAReceber: TFormPedidosAReceber
     Height = 23
     DataField = 'descricao'
     DataSource = DSContasReceber
+    ReadOnly = True
     TabOrder = 9
   end
   object btConfirma: TBitBtn
@@ -509,6 +559,26 @@ object FormPedidosAReceber: TFormPedidosAReceber
     TabOrder = 10
     OnClick = btConfirmaClick
   end
+  object DBEdit7: TDBEdit
+    Left = 120
+    Top = 630
+    Width = 78
+    Height = 23
+    DataField = 'data_pagamento'
+    DataSource = DSContasReceber
+    ReadOnly = True
+    TabOrder = 11
+  end
+  object DBEdit8: TDBEdit
+    Left = 120
+    Top = 658
+    Width = 82
+    Height = 23
+    DataField = 'valor_pago'
+    DataSource = DSContasReceber
+    ReadOnly = True
+    TabOrder = 12
+  end
   object QContasReceber: TFDQuery
     BeforeOpen = QContasReceberBeforeOpen
     AfterOpen = QContasReceberAfterOpen
@@ -519,7 +589,7 @@ object FormPedidosAReceber: TFormPedidosAReceber
       'select c.nome, p.id, p.data_pedido, p.valor_total, p.desconto,'
       
         'pp.pedido_id, pp.pagamento_id, fp.descricao, pp.data_prevista, p' +
-        'p.valor_pagar,'
+        'p.valor_pagar, pp.data_pagamento, pp.valor_pago,'
       '    CASE'
       '        WHEN pp.valor_pago IS NOT NULL THEN '#39'Pago'#39
       '        WHEN pp.data_prevista > CURRENT_DATE THEN '#39'A vencer'#39
@@ -538,8 +608,11 @@ object FormPedidosAReceber: TFormPedidosAReceber
         'r is null) '
       '  and p.status_id <> 4'
       '  and (c.id =:pid or :pid is null)'
-      '  and (pp.data_prevista >=:pdtini or :pdtini is null)'
-      '  and (pp.data_prevista <=:pdtfim or :pdtfim is null)')
+      '  and (pp.data_prevista >=:pdtinipre or :pdtinipre is null)'
+      '  and (pp.data_prevista <=:pdtfimpre or :pdtfimpre is null)'
+      '  and (pp.data_pagamento >=:pdtinipag or :pdtinipag is null)'
+      '  and (pp.data_pagamento <=:pdtfimpag or :pdtfimpag is null)'
+      'order by p.data_pedido')
     Left = 84
     Top = 205
     ParamData = <
@@ -556,13 +629,25 @@ object FormPedidosAReceber: TFormPedidosAReceber
         Value = Null
       end
       item
-        Name = 'PDTINI'
+        Name = 'PDTINIPRE'
         DataType = ftDate
         ParamType = ptInput
         Value = Null
       end
       item
-        Name = 'PDTFIM'
+        Name = 'PDTFIMPRE'
+        DataType = ftDate
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PDTINIPAG'
+        DataType = ftDate
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PDTFIMPAG'
         DataType = ftDate
         ParamType = ptInput
         Value = Null
@@ -636,6 +721,19 @@ object FormPedidosAReceber: TFormPedidosAReceber
       Origin = 'situacao'
       ReadOnly = True
       BlobType = ftWideMemo
+    end
+    object QContasReceberdata_pagamento: TDateField
+      AutoGenerateValue = arDefault
+      FieldName = 'data_pagamento'
+      Origin = 'data_pagamento'
+    end
+    object QContasRecebervalor_pago: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'valor_pago'
+      Origin = 'valor_pago'
+      currency = True
+      Precision = 12
+      Size = 2
     end
   end
   object DSContasReceber: TDataSource

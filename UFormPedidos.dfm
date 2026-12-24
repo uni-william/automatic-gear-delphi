@@ -1708,6 +1708,7 @@
         Top = 532
         Width = 510
         Height = 115
+        CharCase = ecUpperCase
         TabOrder = 9
       end
       object Panel4: TPanel

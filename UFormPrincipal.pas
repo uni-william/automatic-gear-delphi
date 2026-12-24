@@ -45,6 +45,8 @@ type
     mnuLogout: TMenuItem;
     mnuLancDespesas: TMenuItem;
     btLancDespesa: TBitBtn;
+    mnuFluxoCaixa: TMenuItem;
+    btFluxoCaixa: TBitBtn;
     procedure mnuClienteClick(Sender: TObject);
     procedure N2Click(Sender: TObject);
     procedure mnuMarcasClick(Sender: TObject);
@@ -65,6 +67,7 @@ type
     procedure mnuDespsasClick(Sender: TObject);
     procedure mnuLogoutClick(Sender: TObject);
     procedure mnuLancDespesasClick(Sender: TObject);
+    procedure mnuFluxoCaixaClick(Sender: TObject);
   private
     { Private declarations }
   public
@@ -83,7 +86,7 @@ uses UFormClientes, UDMPrincipal, UFormMarcas, UFormFornecedores, UFormProdutos,
   UFormInventarios, UFormPedidos, UDashBoard, UFormEntrada,
   UFormPedidosAReceber, UFormEmpresa, UFormUsuarios, UFormPerfis,
   UFormPermissoes, UFormUsuarioPerfil, UFormPerfilPermissao, UFormLogin,
-  UFormDespsas, UFormLancDespesa;
+  UFormDespsas, UFormLancDespesa, UFormFluxoCaixa;
 
 procedure TFormPrincipal.FormShow(Sender: TObject);
 begin
@@ -132,6 +135,8 @@ begin
   btfinanceiro.Enabled := DMPrincipal.temPermissao(DMPrincipal.CONTAS_RECEBER_VISUALIZAR);
   mnuLancDespesas.Enabled := DMPrincipal.temPermissao(DMPrincipal.LANCAMENTO_DESPESA_VISUALIZAR);
   btLancDespesa.Enabled := DMPrincipal.temPermissao(DMPrincipal.LANCAMENTO_DESPESA_VISUALIZAR);
+  mnuFluxoCaixa.Enabled := DMPrincipal.temPermissao(DMPrincipal.FLUXO_CAIXA_VISUALIZAR);
+  btFluxoCaixa.Enabled := DMPrincipal.temPermissao(DMPrincipal.FLUXO_CAIXA_VISUALIZAR);
 end;
 
 procedure TFormPrincipal.mnuClienteClick(Sender: TObject);
@@ -194,6 +199,16 @@ begin
   FormEntrada.SetFocus;
 end;
 
+procedure TFormPrincipal.mnuFluxoCaixaClick(Sender: TObject);
+begin
+  if not Assigned(FormFluxoCaixa) then
+    FormFluxoCaixa := TFormFluxoCaixa.Create(Self);
+
+  FormFluxoCaixa.Show;
+  FormFluxoCaixa.BringToFront;
+  FormFluxoCaixa.SetFocus;
+end;
+
 procedure TFormPrincipal.mnuFonrcedoresClick(Sender: TObject);
 begin
   if not Assigned(FormFornecedores) then
@@ -218,7 +233,7 @@ procedure TFormPrincipal.mnuLancDespesasClick(Sender: TObject);
 begin
   if not Assigned(FormLancDespesa) then
     FormLancDespesa := TFormLancDespesa.Create(Self);
-  FormLancDespesa.uuidProduto := '';
+  FormLancDespesa.uuidLancamento := '';
   FormLancDespesa.Show;
   FormLancDespesa.BringToFront;
   FormLancDespesa.SetFocus;
