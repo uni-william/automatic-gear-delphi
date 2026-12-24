@@ -175,6 +175,7 @@ procedure TFormProdutos.FormActivate(Sender: TObject);
 begin
   if WindowState <> wsMaximized then
     WindowState := wsMaximized;
+  btSalvar.Enabled := DMPrincipal.temPermissao(DMPrincipal.PRODUTO_SALVAR);
 end;
 
 procedure TFormProdutos.FormClose(Sender: TObject; var Action: TCloseAction);

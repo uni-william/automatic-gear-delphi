@@ -160,6 +160,54 @@
             <Form>FormPedidos</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="UDashBoard.pas">
+            <Form>FormDashBoard</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="UFormEntrada.pas">
+            <Form>FormEntrada</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="UFormPedidosAReceber.pas">
+            <Form>FormPedidosAReceber</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="UFormEmpresa.pas">
+            <Form>FormEmpresa</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="UFormUsuarios.pas">
+            <Form>FormUsuarios</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="UFormPerfis.pas">
+            <Form>FormPerfis</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="UFormPermissoes.pas">
+            <Form>FormPermissoes</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="UFormUsuarioPerfil.pas">
+            <Form>FormUsuarioPerfil</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="UFormPerfilPermissao.pas">
+            <Form>FormPerfilPermissao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="UFormLogin.pas">
+            <Form>FormLogin</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="UFormDespsas.pas">
+            <Form>FormDespsas</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="UFormLancDespesa.pas">
+            <Form>FormLancDespesa</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

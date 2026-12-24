@@ -15,7 +15,9 @@ uses
   cxGridDBTableView, cxClasses, cxGridCustomView, cxGrid, cxCustomData,
   cxFilter, cxData, cxDataStorage, cxNavigator, dxDateRanges,
   dxScrollbarAnnotations, cxLabel, cxCurrencyEdit, dxCore, cxDateUtils,
-  cxCalendar, cxMemo, dxGDIPlusClasses, Vcl.DBCtrls;
+  cxCalendar, cxMemo, dxGDIPlusClasses, Vcl.DBCtrls, frxSmartMemo, frxClass,
+  frxExportBaseDialog, frxExportPDF, frxDBSet, frCoreClasses, Vcl.Grids,
+  Vcl.DBGrids;
 
 type
   TFormPedidos = class(TForm)
@@ -270,6 +272,37 @@ type
     BitBtn9: TBitBtn;
     BitBtn10: TBitBtn;
     BitBtn11: TBitBtn;
+    Panel12: TPanel;
+    Panel13: TPanel;
+    frxPedido: TfrxReport;
+    frxDSPedido: TfrxDBDataset;
+    frxPDFExport1: TfrxPDFExport;
+    QEmpresa: TFDQuery;
+    qPedidorazao_social: TWideStringField;
+    qPedidonome_fantasia: TWideStringField;
+    qPedidologradouro: TWideStringField;
+    qPedidonumero: TWideStringField;
+    qPedidocep: TWideStringField;
+    qPedidobairro: TWideStringField;
+    qPedidocidade: TWideStringField;
+    qPedidoestado: TWideStringField;
+    qPedidotelefone: TWideStringField;
+    qPedidoemail: TWideStringField;
+    qPedidoendereco: TWideMemoField;
+    QPagamentoSubPedido: TFDQuery;
+    QPagamentoSubPedidodata_prevista: TDateField;
+    QPagamentoSubPedidovalor_pagar: TBCDField;
+    QPagamentoSubPedidodata_pagamento: TDateField;
+    QPagamentoSubPedidovalor_pago: TBCDField;
+    QPagamentoSubPedidopagamento: TWideStringField;
+    QPagamentoSubPedidopedido_id: TGuidField;
+    frxSubPagamento: TfrxDBDataset;
+    btImprimir: TBitBtn;
+    Bevel3: TBevel;
+    btCancelar: TBitBtn;
+    Bevel4: TBevel;
+    btCancelarPedido: TBitBtn;
+    cancelarPedidoSQL: TFDCommand;
     procedure FormActivate(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormDestroy(Sender: TObject);
@@ -306,6 +339,8 @@ type
       var ADone: Boolean);
     procedure pcPrincipalChange(Sender: TObject);
     procedure BitBtn9Click(Sender: TObject);
+    procedure btImprimirClick(Sender: TObject);
+    procedure btCancelarClick(Sender: TObject);
   private
     { Private declarations }
     procedure inserirItemPedido;
@@ -323,6 +358,7 @@ type
     procedure adicionarPagamento(idForma : Integer; valor : Double);
     procedure atualizarBotoes(statusPedido : Integer);
     procedure atualizarEstoque(idPedido : String);
+    procedure cancelarPedido(idPedido : String);
   public
     { Public declarations }
     uuidPedido : String;
@@ -364,10 +400,12 @@ end;
 
 procedure TFormPedidos.atualizarBotoes(statusPedido : Integer);
 begin
-  btSalvar.Enabled := true;
-  btFecharPagar.Enabled := true;
-  btAdicionarPagto.Enabled := true;
-  btRemovePagto.Enabled := true;
+  btSalvar.Enabled := true and DMPrincipal.temPermissao(DMPrincipal.PEDIDO_SALVAR);
+  btFecharPagar.Enabled := true and DMPrincipal.temPermissao(DMPrincipal.PEDIDO_SALVAR);
+  btAdicionarPagto.Enabled := true and DMPrincipal.temPermissao(DMPrincipal.PEDIDO_SALVAR);
+  btRemovePagto.Enabled := true and DMPrincipal.temPermissao(DMPrincipal.PEDIDO_SALVAR);
+  btCancelar.Enabled := (statusPedido not in [NOVO_PEDIDO, CANCELADO]) and DMPrincipal.temPermissao(DMPrincipal.PEDIDO_SALVAR);
+  btCancelarPedido.Enabled := (statusPedido not in [NOVO_PEDIDO, CANCELADO]) and DMPrincipal.temPermissao(DMPrincipal.PEDIDO_SALVAR);
   if statusPedido in [NOVO_PEDIDO, EM_ABERTO] then
   begin
    btAdicionarPagto.Enabled := false;
@@ -444,6 +482,21 @@ begin
     adicionarPagamento(cbFormas.KeyValue, edtValorPagar.Value);
 end;
 
+procedure TFormPedidos.btCancelarClick(Sender: TObject);
+begin
+  if uuidPedido <> EmptyStr then
+  begin
+    if MessageDlg('Confirma caneclamento do pedido?', mtConfirmation, [mbYes, mbNo], 0) = mrYes then
+    begin
+      cancelarPedido(uuidPedido);
+      atualizarStatusPedido(uuidPedido, CANCELADO);
+      atualizarBotoes(CANCELADO);
+      qPedido.Refresh;
+      QPedidoPagamento.Refresh;
+    end;
+  end;
+end;
+
 procedure TFormPedidos.btFecharPagarClick(Sender: TObject);
 begin
   if pedidoComDados then
@@ -467,6 +520,7 @@ begin
         end;
       atualizarStatusPedido(uuidPedido, AGUARDANDO);
       carregarPedidoPagamento(uuidPedido);
+      edtValorPagar.Value := calcularValorPagar;
       pcPrincipal.ActivePage := tsPagamento;
     end;
     atualizarBotoes(AGUARDANDO);
@@ -474,6 +528,20 @@ begin
   end
   else
     MessageDlg('Informe o cliente e os itens para salvar um pedido!', mtWarning, [mbOk], 0);
+end;
+
+procedure TFormPedidos.btImprimirClick(Sender: TObject);
+begin
+  if uuidPedido <> EmptyStr then
+  begin
+    qPedido.Close;
+    qPedido.ParamByName('pid').Value := uuidPedido;
+    qPedido.Open;
+    QPagamentoSubPedido.Close;
+    QPagamentoSubPedido.Open;
+    frxPedido.PrepareReport;
+    frxPedido.ShowReport;
+  end;
 end;
 
 procedure TFormPedidos.btLimparClick(Sender: TObject);
@@ -608,6 +676,12 @@ begin
 
 end;
 
+procedure TFormPedidos.cancelarPedido(idPedido: String);
+begin
+  cancelarPedidoSQL.ParamByName('pid').Value := idPedido;
+  cancelarPedidoSQL.Execute;
+end;
+
 procedure TFormPedidos.carregarPedido(idPedido: String);
 begin
   qPedido.Close;
@@ -734,6 +808,10 @@ procedure TFormPedidos.FormActivate(Sender: TObject);
 begin
   if WindowState <> wsMaximized then
     WindowState := wsMaximized;
+  btSalvar.Enabled := DMPrincipal.temPermissao(DMPrincipal.PEDIDO_SALVAR);
+  btFecharPagar.Enabled := DMPrincipal.temPermissao(DMPrincipal.PEDIDO_SALVAR);
+  btCancelar.Enabled := DMPrincipal.temPermissao(DMPrincipal.PEDIDO_SALVAR);
+  btCancelarPedido.Enabled := DMPrincipal.temPermissao(DMPrincipal.PEDIDO_SALVAR);
 end;
 
 procedure TFormPedidos.FormClose(Sender: TObject; var Action: TCloseAction);
@@ -753,6 +831,7 @@ begin
   QPesqMarcas.Open;
   QPesqClienteFiltro.Open;
   QFormas.Open;
+  QEmpresa.Open;
   calcaularValoresPedido;
   limparDados;
 end;
@@ -923,6 +1002,7 @@ begin
     if mmObservacao.Lines.Text <> '' then
       insertPedido.ParamByName('POBSERVACAO').Value := mmObservacao.Lines.Text;
     insertPedido.ParamByName('PSTATUS_ID').AsInteger := idStatus;
+    insertPedido.ParamByName('PEMPRESA_ID').AsInteger := QEmpresa.FieldByName('id').AsInteger;
     insertPedido.Execute;
     tempProdutos.DisableControls;
     tempProdutos.First;

@@ -8,16 +8,16 @@ object FormClientes: TFormClientes
   Color = clBtnFace
   CustomTitleBar.Enabled = True
   CustomTitleBar.Height = 31
-  CustomTitleBar.BackgroundColor = 491098
+  CustomTitleBar.BackgroundColor = 3310387
   CustomTitleBar.ForegroundColor = clWhite
   CustomTitleBar.InactiveBackgroundColor = clWhite
   CustomTitleBar.InactiveForegroundColor = 10066329
   CustomTitleBar.ButtonForegroundColor = clWhite
-  CustomTitleBar.ButtonBackgroundColor = 491098
-  CustomTitleBar.ButtonHoverForegroundColor = 65793
-  CustomTitleBar.ButtonHoverBackgroundColor = 632953
+  CustomTitleBar.ButtonBackgroundColor = 3310387
+  CustomTitleBar.ButtonHoverForegroundColor = clWhite
+  CustomTitleBar.ButtonHoverBackgroundColor = 4104766
   CustomTitleBar.ButtonPressedForegroundColor = 65793
-  CustomTitleBar.ButtonPressedBackgroundColor = 845220
+  CustomTitleBar.ButtonPressedBackgroundColor = 6275423
   CustomTitleBar.ButtonInactiveForegroundColor = 10066329
   CustomTitleBar.ButtonInactiveBackgroundColor = clWhite
   Font.Charset = DEFAULT_CHARSET
@@ -620,8 +620,14 @@ object FormClientes: TFormClientes
           Height = 52
           Align = alLeft
           Caption = '&Salvar'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           ImageIndex = 1
           Images = DMPrincipal.ImageList
+          ParentFont = False
           TabOrder = 0
           OnClick = btSalvarClick
         end
@@ -632,8 +638,14 @@ object FormClientes: TFormClientes
           Height = 52
           Align = alLeft
           Caption = '&Voltar'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           ImageIndex = 5
           Images = DMPrincipal.ImageList
+          ParentFont = False
           TabOrder = 1
           OnClick = btVoltarClick
         end

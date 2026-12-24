@@ -225,6 +225,7 @@ procedure TFormFornecedores.FormActivate(Sender: TObject);
 begin
   if WindowState <> wsMaximized then
     WindowState := wsMaximized;
+  btSalvar.Enabled := DMPrincipal.temPermissao(DMPrincipal.FORNECEDOR_SALVAR);
 end;
 
 procedure TFormFornecedores.FormClose(Sender: TObject;

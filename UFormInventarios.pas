@@ -152,6 +152,7 @@ type
     procedure btVoltarClick(Sender: TObject);
     procedure QInventarioDetalheBeforeOpen(DataSet: TDataSet);
     procedure gridInventariosDBTableView1DblClick(Sender: TObject);
+    procedure QInventarioDetalheAfterOpen(DataSet: TDataSet);
   private
     { Private declarations }
     function validarItensParaSalvar : Boolean;
@@ -235,6 +236,7 @@ procedure TFormInventarios.FormActivate(Sender: TObject);
 begin
   if WindowState <> wsMaximized then
     WindowState := wsMaximized;
+  btSalvar.Enabled := DMPrincipal.temPermissao(DMPrincipal.INVENTARIO_SALVAR);
 end;
 
 procedure TFormInventarios.FormClose(Sender: TObject; var Action: TCloseAction);
@@ -299,6 +301,11 @@ begin
     end;
 
   end;
+end;
+
+procedure TFormInventarios.QInventarioDetalheAfterOpen(DataSet: TDataSet);
+begin
+  tsDetalhes.TabVisible := QInventarios.RecordCount > 0;
 end;
 
 procedure TFormInventarios.QInventarioDetalheBeforeOpen(DataSet: TDataSet);

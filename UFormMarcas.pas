@@ -17,7 +17,7 @@ uses
 type
   TFormMarcas = class(TForm)
     Panel1: TPanel;
-    btSalvar: TBitBtn;
+    btDelete: TBitBtn;
     btNovo: TBitBtn;
     BitBtn2: TBitBtn;
     Panel2: TPanel;
@@ -31,15 +31,15 @@ type
     dbGridMarcasLevel1: TcxGridLevel;
     dbGridMarcas: TcxGrid;
     dbGridMarcasDBTableView1descricao: TcxGridDBColumn;
-    BitBtn1: TBitBtn;
+    btSalvar: TBitBtn;
     deleteSQL: TFDCommand;
     Label2: TLabel;
     edtDescricao: TEdit;
     procedure FormShow(Sender: TObject);
     procedure DSMarcasDataChange(Sender: TObject; Field: TField);
-    procedure BitBtn1Click(Sender: TObject);
-    procedure btNovoClick(Sender: TObject);
     procedure btSalvarClick(Sender: TObject);
+    procedure btNovoClick(Sender: TObject);
+    procedure btDeleteClick(Sender: TObject);
     procedure edtPesqKeyPress(Sender: TObject; var Key: Char);
   private
     { Private declarations }
@@ -69,7 +69,7 @@ begin
   updaSQL.Execute;
 end;
 
-procedure TFormMarcas.BitBtn1Click(Sender: TObject);
+procedure TFormMarcas.btSalvarClick(Sender: TObject);
 begin
   if sId = '' then
   begin
@@ -89,7 +89,7 @@ begin
   novaMarca;
 end;
 
-procedure TFormMarcas.btSalvarClick(Sender: TObject);
+procedure TFormMarcas.btDeleteClick(Sender: TObject);
 begin
   if sId <> '' then
   begin
@@ -128,6 +128,8 @@ end;
 procedure TFormMarcas.FormShow(Sender: TObject);
 begin
   QMarcas.Active := true;
+  btSalvar.Enabled := DMPrincipal.temPermissao(DMPrincipal.MARCA_SALVAR);
+  btDelete.Enabled := DMPrincipal.temPermissao(DMPrincipal.MARCA_EXCLUIR);
 end;
 
 procedure TFormMarcas.inserirMarca;

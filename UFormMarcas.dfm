@@ -37,7 +37,7 @@ object FormMarcas: TFormMarcas
     BevelInner = bvLowered
     BorderStyle = bsSingle
     TabOrder = 1
-    object btSalvar: TBitBtn
+    object btDelete: TBitBtn
       Left = 198
       Top = 2
       Width = 98
@@ -47,7 +47,7 @@ object FormMarcas: TFormMarcas
       ImageIndex = 2
       Images = DMPrincipal.ImageList
       TabOrder = 2
-      OnClick = btSalvarClick
+      OnClick = btDeleteClick
     end
     object btNovo: TBitBtn
       Left = 2
@@ -84,7 +84,7 @@ object FormMarcas: TFormMarcas
       ParentFont = False
       TabOrder = 3
     end
-    object BitBtn1: TBitBtn
+    object btSalvar: TBitBtn
       Left = 100
       Top = 2
       Width = 98
@@ -94,7 +94,7 @@ object FormMarcas: TFormMarcas
       ImageIndex = 1
       Images = DMPrincipal.ImageList
       TabOrder = 1
-      OnClick = BitBtn1Click
+      OnClick = btSalvarClick
     end
   end
   object Panel2: TPanel
