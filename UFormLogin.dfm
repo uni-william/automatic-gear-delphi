@@ -373,7 +373,6 @@ object FormLogin: TFormLogin
         Font.Style = []
         ParentFont = False
         TabOrder = 0
-        Text = 'william.desenv@gmail.com'
       end
       object edtPass: TEdit
         Left = 104
@@ -388,7 +387,6 @@ object FormLogin: TFormLogin
         ParentFont = False
         PasswordChar = '*'
         TabOrder = 1
-        Text = 'sql'
       end
       object BitBtn1: TBitBtn
         Left = 80

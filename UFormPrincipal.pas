@@ -245,6 +245,7 @@ begin
     FormDashBoard.Close;
 
   FormPrincipal.stPrincipal.Panels[1].Text := '';
+  DMPrincipal.userIdLoagado := 0;
 
   FormLogin := TFormLogin.Create(nil);
   try

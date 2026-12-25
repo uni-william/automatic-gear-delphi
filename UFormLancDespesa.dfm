@@ -559,9 +559,9 @@ object FormLancDespesa: TFormLancDespesa
     Connection = DMPrincipal.ConPostgres
     CommandText.Strings = (
       'insert into despesas_lancamentos'
-      '(id, despesa_id, data, valor, obs)'
+      '(id, despesa_id, data, valor, obs, user_id)'
       'values'
-      '(:pid, :pdespesa_id, :pdata, :pvalor, :pobs)')
+      '(:pid, :pdespesa_id, :pdata, :pvalor, :pobs, :puser_id)')
     ParamData = <
       item
         Name = 'PID'
@@ -592,6 +592,12 @@ object FormLancDespesa: TFormLancDespesa
         DataType = ftString
         ParamType = ptInput
         Value = Null
+      end
+      item
+        Name = 'PUSER_ID'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
       end>
     Left = 532
     Top = 389
@@ -603,7 +609,8 @@ object FormLancDespesa: TFormLancDespesa
       'set despesa_id =:pdespesa_id, '
       '    data =:pdata,'
       '    valor =:pvalor, '
-      '    obs =:pobs'
+      '    obs =:pobs,'
+      '    user_id =:puser_id'
       'where id =:pid')
     ParamData = <
       item
@@ -627,6 +634,12 @@ object FormLancDespesa: TFormLancDespesa
       item
         Name = 'POBS'
         DataType = ftString
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PUSER_ID'
+        DataType = ftInteger
         ParamType = ptInput
         Value = Null
       end

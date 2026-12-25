@@ -98,7 +98,7 @@ object FormFluxoCaixa: TFormFluxoCaixa
       ParentFont = False
     end
     object Label12: TLabel
-      Left = 267
+      Left = 187
       Top = 23
       Width = 23
       Height = 17
@@ -126,7 +126,7 @@ object FormFluxoCaixa: TFormFluxoCaixa
       Width = 109
     end
     object dtFim: TcxDateEdit
-      Left = 300
+      Left = 220
       Top = 19
       ParentFont = False
       Properties.SaveTime = False
@@ -141,7 +141,7 @@ object FormFluxoCaixa: TFormFluxoCaixa
       Width = 109
     end
     object btnConsultarProdutos: TBitBtn
-      Left = 497
+      Left = 409
       Top = 14
       Width = 93
       Height = 33
@@ -181,9 +181,6 @@ object FormFluxoCaixa: TFormFluxoCaixa
       ParentBackground = False
       ParentFont = False
       TabOrder = 0
-      ExplicitLeft = 88
-      ExplicitTop = 8
-      ExplicitWidth = 185
     end
     object gridReceitas: TcxGrid
       Left = 1
@@ -198,7 +195,6 @@ object FormFluxoCaixa: TFormFluxoCaixa
       Font.Style = []
       ParentFont = False
       TabOrder = 1
-      ExplicitHeight = 322
       object tableReceitas: TcxGridDBTableView
         DataController.DataSource = DSPedidosRecebidos
         DataController.Summary.FooterSummaryItems = <
@@ -250,7 +246,6 @@ object FormFluxoCaixa: TFormFluxoCaixa
       ParentBackground = False
       ParentFont = False
       TabOrder = 0
-      ExplicitLeft = 9
     end
     object gridEntradas: TcxGrid
       Left = 1
@@ -265,7 +260,6 @@ object FormFluxoCaixa: TFormFluxoCaixa
       Font.Style = []
       ParentFont = False
       TabOrder = 1
-      ExplicitHeight = 322
       object tableEntradas: TcxGridDBTableView
         DataController.DataSource = DSEnrtradas
         DataController.Summary.FooterSummaryItems = <
@@ -317,8 +311,6 @@ object FormFluxoCaixa: TFormFluxoCaixa
       ParentBackground = False
       ParentFont = False
       TabOrder = 0
-      ExplicitLeft = 89
-      ExplicitTop = 6
     end
     object gridDespesas: TcxGrid
       Left = 1
@@ -333,7 +325,6 @@ object FormFluxoCaixa: TFormFluxoCaixa
       Font.Style = []
       ParentFont = False
       TabOrder = 1
-      ExplicitHeight = 314
       object tableDespesas: TcxGridDBTableView
         DataController.DataSource = DSDespesas
         DataController.Summary.FooterSummaryItems = <

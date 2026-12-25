@@ -491,8 +491,20 @@ begin
       cancelarPedido(uuidPedido);
       atualizarStatusPedido(uuidPedido, CANCELADO);
       atualizarBotoes(CANCELADO);
-      qPedido.Refresh;
-      QPedidoPagamento.Refresh;
+      if not qPedido.Active then
+      begin
+        qPedido.ParamByName('pid').Value := uuidPedido;
+        qPedido.Open;
+      end
+      else
+         qPedido.Refresh;
+      if not QPedidoPagamento.Active then
+      begin
+        QPedidoPagamento.ParamByName('pid').Value := uuidPedido;
+        QPedidoPagamento.Open;
+      end
+      else
+        QPedidoPagamento.Refresh;
     end;
   end;
 end;
@@ -521,6 +533,7 @@ begin
       atualizarStatusPedido(uuidPedido, AGUARDANDO);
       carregarPedidoPagamento(uuidPedido);
       cbFormas.KeyValue := 1;
+      dtPrazo.Enabled := false;
       edtValorPagar.Value := calcularValorPagar;
       pcPrincipal.ActivePage := tsPagamento;
     end;
@@ -835,6 +848,9 @@ begin
   QEmpresa.Open;
   calcaularValoresPedido;
   limparDados;
+  dtInicio.Date := Now;
+  dtFim.Date := Now;
+  pcPrincipal.ActivePage := tsPedido;
 end;
 
 procedure TFormPedidos.grideTempqtdPropertiesEditValueChanged(Sender: TObject);
@@ -1004,6 +1020,7 @@ begin
       insertPedido.ParamByName('POBSERVACAO').Value := mmObservacao.Lines.Text;
     insertPedido.ParamByName('PSTATUS_ID').AsInteger := idStatus;
     insertPedido.ParamByName('PEMPRESA_ID').AsInteger := QEmpresa.FieldByName('id').AsInteger;
+    insertPedido.ParamByName('PUSER_ID').AsInteger := DMPrincipal.userIdLoagado;
     insertPedido.Execute;
     tempProdutos.DisableControls;
     tempProdutos.First;
@@ -1076,6 +1093,7 @@ procedure TFormPedidos.adicionarPagamento(idForma: Integer;
   valor: Double);
 var
   valorJaRecebido, valorPedido, valorTroco : Double;
+  sPedido : String;
 begin
   valorJaRecebido := 0;
   valorPedido := QPedidoPagamentovalor_total.AsFloat;
@@ -1128,6 +1146,19 @@ begin
 
   QPedidoPagamento.Refresh;
   atualizarBotoes(QPedidoPagamentostatus_id.AsInteger);
+  if QPedidoPagamento.FieldByName('status_id').AsInteger = FINALIZADO then
+  begin
+    ShowMessage('Pedido finalizado!');
+    qPedido.Close;
+    qPedido.ParamByName('pid').Value := QPedidoPagamentoid.Value;
+    qPedido.Open;
+    sPedido := QPedidoPagamentoid.Value;
+    QFormasPagtoPedido.Close;
+    QFormasPagtoPedido.ParamByName('pid').Value := sPedido;
+    QFormasPagtoPedido.Open;
+    pcPrincipal.ActivePage := tsDetalhe;
+  end;
+
 
 
 end;

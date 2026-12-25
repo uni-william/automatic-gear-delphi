@@ -10,7 +10,6 @@ object DMPrincipal: TDMPrincipal
       'Password=postgres'
       'CharacterSet=UTF8')
     ConnectedStoredUsage = []
-    Connected = True
     LoginPrompt = False
     Left = 48
     Top = 32

@@ -350,6 +350,7 @@ begin
     DMPrincipal.ConPostgres.StartTransaction;
     insertInventarioSQL.ParamByName('pid').AsGUID := StringToGUID(uuid);
     insertInventarioSQL.ParamByName('pdata_inventario').AsDate := Now;
+    insertInventarioSQL.ParamByName('puser_id').AsInteger := DMPrincipal.userIdLoagado;
     insertInventarioSQL.Execute;
     tempProdutos.First;
     while not tempProdutos.Eof do

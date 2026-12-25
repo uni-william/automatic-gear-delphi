@@ -1072,9 +1072,9 @@ object FormInventarios: TFormInventarios
     Connection = DMPrincipal.ConPostgres
     CommandText.Strings = (
       'insert into inventarios'
-      '(id, data_inventario)'
+      '(id, data_inventario, user_id)'
       'values'
-      '(:pid, :pdata_inventario)')
+      '(:pid, :pdata_inventario, :puser_id)')
     ParamData = <
       item
         Name = 'PID'
@@ -1085,6 +1085,12 @@ object FormInventarios: TFormInventarios
       item
         Name = 'PDATA_INVENTARIO'
         DataType = ftGuid
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PUSER_ID'
+        DataType = ftInteger
         ParamType = ptInput
         Value = Null
       end>

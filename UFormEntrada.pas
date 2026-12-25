@@ -305,6 +305,7 @@ begin
   insertSQL.ParamByName('PFORNECEDOR_ID').AsGUID := StringToGUID(fornecedorId);
   insertSQL.ParamByName('PDATA_ENTRADA').AsDate := data;
   insertSQL.ParamByName('PVALOR_TOTAL').AsFloat := total;
+  insertSQL.ParamByName('PUSER_ID').AsInteger := DMPrincipal.userIdLoagado;
   insertSQL.Execute;
 
 end;

@@ -117,6 +117,7 @@ begin
     updateSQL.ParamByName('pobs').AsString := sObs
   else
     updateSQL.ParamByName('pobs').Clear;
+  updateSQL.ParamByName('puser_id').AsInteger := DMPrincipal.userIdLoagado;
   updateSQL.Execute;
 end;
 
@@ -230,6 +231,7 @@ begin
     insertSQL.ParamByName('pobs').AsString := sObs
   else
     insertSQL.ParamByName('pobs').Clear;
+  insertSQL.ParamByName('puser_id').AsInteger := DMPrincipal.userIdLoagado;
   insertSQL.Execute;
 
 end;

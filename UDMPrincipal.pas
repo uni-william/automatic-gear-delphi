@@ -22,6 +22,7 @@ type
     { Private declarations }
   public
     { Public declarations }
+    userIdLoagado : Integer;
     const
       CLIENTE_VISUALIZAR = 1;
       CLIENTE_SALVAR = 2;

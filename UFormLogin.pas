@@ -66,6 +66,8 @@ begin
     DMPrincipal.carregarPermissoes(DMPrincipal.QUser.FieldByName('id').AsInteger);
     FormPrincipal.habiliarBotoesPermissao;
     FormPrincipal.stPrincipal.Panels[1].Text := DMPrincipal.QUser.FieldByName('nome').AsString;
+    DMPrincipal.userIdLoagado := DMPrincipal.QUser.FieldByName('id').AsInteger;
+    FormPrincipal.habiliarBotoesPermissao;
     Close;
   end;
   

@@ -23,7 +23,7 @@ object FormEntrada: TFormEntrada
     Top = 0
     Width = 1115
     Height = 668
-    ActivePage = tsMovo
+    ActivePage = tsListagem
     Align = alClient
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
@@ -1233,9 +1233,11 @@ object FormEntrada: TFormEntrada
     Connection = DMPrincipal.ConPostgres
     CommandText.Strings = (
       'insert into entradas'
-      '(id, fornecedor_id, data_entrada, valor_total)'
+      '(id, fornecedor_id, data_entrada, valor_total, user_id)'
       'values'
-      '(:pid, :pfornecedor_id, :pdata_entrada, :pvalor_total)')
+      
+        '(:pid, :pfornecedor_id, :pdata_entrada, :pvalor_total, :puser_id' +
+        ')')
     ParamData = <
       item
         Name = 'PID'
@@ -1258,6 +1260,12 @@ object FormEntrada: TFormEntrada
       item
         Name = 'PVALOR_TOTAL'
         DataType = ftFloat
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PUSER_ID'
+        DataType = ftInteger
         ParamType = ptInput
         Value = Null
       end>

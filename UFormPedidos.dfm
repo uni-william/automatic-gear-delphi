@@ -23,7 +23,7 @@
     Top = 0
     Width = 1319
     Height = 809
-    ActivePage = tsPedido
+    ActivePage = tsListagem
     Align = alClient
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
@@ -1147,6 +1147,7 @@
           Images = DMPrincipal.ImageList
           TabOrder = 0
           OnClick = btFecharPagarClick
+          ExplicitLeft = 104
         end
         object btSalvar: TBitBtn
           Left = 2
@@ -3510,11 +3511,11 @@
       'insert into pedidos'
       
         '(id, data_pedido, cliente_id, valor_total, desconto, status_id, ' +
-        'observacao, empresa_id)'
+        'observacao, empresa_id, user_id)'
       'values'
       
         '(:pid, :pdata_pedido, :pcliente_id, :pvalor_total, :pdesconto, :' +
-        'pstatus_id, :pobservacao, :pempresa_id)')
+        'pstatus_id, :pobservacao, :pempresa_id, :puser_id)')
     ParamData = <
       item
         Name = 'PID'
@@ -3560,6 +3561,12 @@
       end
       item
         Name = 'PEMPRESA_ID'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PUSER_ID'
         DataType = ftInteger
         ParamType = ptInput
         Value = Null
@@ -3663,7 +3670,7 @@
       '  and (p.data_pedido <=:pfim or :pfim is null)'
       '  and (p.cliente_id = :pcliente_id or :pcliente_id is null)'
       '  and (p.id =:pid or :pid is null) '
-      'order by p.data_pedido, c.nome')
+      'order by p.data_pedido, p.id')
     Left = 724
     Top = 749
     ParamData = <
