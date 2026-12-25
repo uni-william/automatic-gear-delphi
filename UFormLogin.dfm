@@ -1,10 +1,11 @@
 object FormLogin: TFormLogin
   Left = 0
   Top = 0
+  BorderIcons = []
   BorderStyle = bsDialog
   Caption = 'Acesso'
-  ClientHeight = 236
-  ClientWidth = 466
+  ClientHeight = 248
+  ClientWidth = 473
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -16,8 +17,8 @@ object FormLogin: TFormLogin
   object pcPrincipal: TPageControl
     Left = 0
     Top = 0
-    Width = 466
-    Height = 236
+    Width = 473
+    Height = 248
     ActivePage = tsLogin
     Align = alClient
     TabOrder = 0

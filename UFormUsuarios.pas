@@ -12,7 +12,7 @@ uses
   cxLookAndFeelPainters, cxStyles, cxCustomData, cxFilter, cxData,
   cxDataStorage, cxEdit, cxNavigator, dxDateRanges, dxScrollbarAnnotations,
   cxDBData, cxGridLevel, cxClasses, cxGridCustomView, cxGridCustomTableView,
-  cxGridTableView, cxGridDBTableView, cxGrid, Vcl.Mask, cxLabel, cxCheckBox;
+  cxGridTableView, cxGridDBTableView, cxGrid, Vcl.Mask, cxLabel, cxCheckBox, BCrypt;
 
 type
   TFormUsuarios = class(TForm)
@@ -187,6 +187,7 @@ procedure TFormUsuarios.FormShow(Sender: TObject);
 begin
   QUsuarios.Open;
   limparUsuario;
+  pcPrincipal.ActivePage := tsListagem;
 end;
 
 procedure TFormUsuarios.limparUsuario;
@@ -212,18 +213,25 @@ begin
 end;
 
 procedure TFormUsuarios.resetarSenha(idUsuario : Integer; sNovaSenha : String; bTrocarSenha : Boolean);
+var
+  HashSenha: string;
 begin
-  updateSenha.ParamByName('psenha').AsString := sNovaSenha;
+  HashSenha := TBCrypt.GenerateHash(sNovaSenha, 12);
+  updateSenha.ParamByName('psenha').AsString := HashSenha;
   updateSenha.ParamByName('ptrocar_senha').AsBoolean := bTrocarSenha;
   updateSenha.ParamByName('pid').AsInteger := idUsuario;
   updateSenha.Execute;
 end;
 
 procedure TFormUsuarios.salvarUsuario;
+var
+  HashSenha: string;
 begin
   insertSQL.ParamByName('pnome').AsString := edtNome.Text;
   insertSQL.ParamByName('pemail').AsString := edtEmail.Text;
   insertSQL.ParamByName('pcpf').AsString := edtCpf.Text;
+  HashSenha := TBCrypt.GenerateHash(edtCpf.Text);
+  insertSQL.ParamByName('psenha').AsString := HashSenha;
   insertSQL.Execute;
   ShowMessage('Registro salvo com sucesso!');
 

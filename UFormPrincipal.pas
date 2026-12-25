@@ -47,6 +47,7 @@ type
     btLancDespesa: TBitBtn;
     mnuFluxoCaixa: TMenuItem;
     btFluxoCaixa: TBitBtn;
+    mnuTrocarSenha: TMenuItem;
     procedure mnuClienteClick(Sender: TObject);
     procedure N2Click(Sender: TObject);
     procedure mnuMarcasClick(Sender: TObject);
@@ -68,6 +69,8 @@ type
     procedure mnuLogoutClick(Sender: TObject);
     procedure mnuLancDespesasClick(Sender: TObject);
     procedure mnuFluxoCaixaClick(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure mnuTrocarSenhaClick(Sender: TObject);
   private
     { Private declarations }
   public
@@ -87,6 +90,11 @@ uses UFormClientes, UDMPrincipal, UFormMarcas, UFormFornecedores, UFormProdutos,
   UFormPedidosAReceber, UFormEmpresa, UFormUsuarios, UFormPerfis,
   UFormPermissoes, UFormUsuarioPerfil, UFormPerfilPermissao, UFormLogin,
   UFormDespsas, UFormLancDespesa, UFormFluxoCaixa;
+
+procedure TFormPrincipal.FormActivate(Sender: TObject);
+begin
+  mnuTrocarSenha.Enabled := DMPrincipal.userIdLoagado <> 0;
+end;
 
 procedure TFormPrincipal.FormShow(Sender: TObject);
 begin
@@ -334,6 +342,19 @@ begin
   FormProdutos.Show;
   FormProdutos.BringToFront;
   FormProdutos.SetFocus;
+end;
+
+procedure TFormPrincipal.mnuTrocarSenhaClick(Sender: TObject);
+begin
+  FormLogin := TFormLogin.Create(nil);
+  try
+    FormLogin.bVoltarLogin := false;
+    FormLogin.pcPrincipal.ActivePageIndex := 1;
+    FormLogin.ShowModal;
+  finally
+    FormLogin.Free;
+    FormLogin := nil;
+  end;
 end;
 
 procedure TFormPrincipal.mnuUsuarioClick(Sender: TObject);

@@ -5,7 +5,7 @@ interface
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ComCtrls, Vcl.StdCtrls, Vcl.Buttons,
-  Vcl.Imaging.pngimage, Vcl.ExtCtrls;
+  Vcl.Imaging.pngimage, Vcl.ExtCtrls, BCrypt;
 
 type
   TFormLogin = class(TForm)
@@ -79,6 +79,8 @@ begin
 end;
 
 procedure TFormLogin.BitBtn3Click(Sender: TObject);
+var
+  HashSenha: string;
 begin
   if edtEmail.Text = EmptyStr then
     MessageDlg('Campo E-mail obrigatório!', mtError, [mbOk], 0)
@@ -89,8 +91,12 @@ begin
     DMPrincipal.QUser.Open;
     if DMPrincipal.QUser.RecordCount > 0 then
     begin
-      bVoltarLogin := true;
-      pcPrincipal.ActivePage := tsTrocaSenha;
+      HashSenha := TBCrypt.GenerateHash(DMPrincipal.QUser.FieldByName('cpf').asString, 12);
+      DMPrincipal.updateSenha.ParamByName('psenha').AsString := HashSenha;
+      DMPrincipal.updateSenha.ParamByName('ptrocar_senha').AsBoolean := true;
+      DMPrincipal.updateSenha.ParamByName('pid').Value := DMPrincipal.QUser.FieldByName('id').Value;
+      DMPrincipal.updateSenha.Execute;
+      ShowMessage('Senha trocada com sucesso!');
     end
     else
       MessageDlg('E-mail inválido!', mtError, [mbOk], 0)
@@ -98,8 +104,10 @@ begin
 end;
 
 procedure TFormLogin.BitBtn4Click(Sender: TObject);
+var
+  HashSenha: string;
 begin
-  if edtOldSenha.Text <> DMPrincipal.QUser.FieldByName('senha').AsString then
+  if not TBCrypt.CompareHash(edtOldSenha.Text, DMPrincipal.QUser.FieldByName('senha').AsString) then
   begin
     MessageDlg('Senha antiga inválida!', mtError, [mbOk], 0);
     edtOldSenha.SetFocus;
@@ -111,7 +119,8 @@ begin
   end
   else
   begin
-    DMPrincipal.updateSenha.ParamByName('psenha').AsString := edtNewSenha.Text;
+    HashSenha := TBCrypt.GenerateHash(edtNewSenha.Text, 12);
+    DMPrincipal.updateSenha.ParamByName('psenha').AsString := HashSenha;
     DMPrincipal.updateSenha.ParamByName('ptrocar_senha').AsBoolean := false;
     DMPrincipal.updateSenha.ParamByName('pid').Value := DMPrincipal.QUser.FieldByName('id').Value;
     DMPrincipal.updateSenha.Execute;

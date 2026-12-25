@@ -8,7 +8,7 @@ uses
   FireDAC.Stan.Pool, FireDAC.Stan.Async, FireDAC.Phys, FireDAC.Phys.PG,
   FireDAC.Phys.PGDef, FireDAC.VCLUI.Wait, Data.DB, FireDAC.Comp.Client,
   System.ImageList, Vcl.ImgList, Vcl.Controls, FireDAC.Stan.Param, FireDAC.DatS,
-  FireDAC.DApt.Intf, FireDAC.DApt, FireDAC.Comp.DataSet;
+  FireDAC.DApt.Intf, FireDAC.DApt, FireDAC.Comp.DataSet, BCrypt;
 
 type
   TDMPrincipal = class(TDataModule)
@@ -18,6 +18,7 @@ type
     QUser: TFDQuery;
     updateSenha: TFDCommand;
     QPermissoesUsuario: TFDQuery;
+    procedure DataModuleCreate(Sender: TObject);
   private
     { Private declarations }
   public
@@ -82,6 +83,11 @@ begin
   QPermissoesUsuario.Open;
 end;
 
+procedure TDMPrincipal.DataModuleCreate(Sender: TObject);
+begin
+  userIdLoagado := 0;
+end;
+
 function TDMPrincipal.login(sEmail, sPassword: String): Integer;
 var
   resultado : Integer;
@@ -97,7 +103,7 @@ begin
   QUser.Open;
   if QUser.RecordCount = 0 then
     resultado := 2
-  else if QUser.FieldByName('senha').AsString <> sPassword then
+  else if not TBCrypt.CompareHash(sPassword, QUser.FieldByName('senha').AsString) then
     resultado := 2
   else if QUser.FieldByName('trocar_senha').AsBoolean then
      resultado := 1

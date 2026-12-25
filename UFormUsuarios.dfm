@@ -23,7 +23,7 @@ object FormUsuarios: TFormUsuarios
     Top = 0
     Width = 894
     Height = 611
-    ActivePage = tsListagem
+    ActivePage = tsCadastro
     Align = alClient
     TabOrder = 0
     object tsListagem: TTabSheet
@@ -496,7 +496,7 @@ object FormUsuarios: TFormUsuarios
     CommandText.Strings = (
       'insert into usuarios'
       '(nome, email, senha, ativo, trocar_senha, cpf)'
-      'values(:pnome, :pemail, :pcpf, true, true, :pcpf)')
+      'values(:pnome, :pemail, :psenha, true, true, :pcpf)')
     ParamData = <
       item
         Name = 'PNOME'
@@ -506,6 +506,12 @@ object FormUsuarios: TFormUsuarios
       end
       item
         Name = 'PEMAIL'
+        DataType = ftString
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PSENHA'
         DataType = ftString
         ParamType = ptInput
         Value = Null
@@ -573,7 +579,7 @@ object FormUsuarios: TFormUsuarios
     Connection = DMPrincipal.ConPostgres
     CommandText.Strings = (
       'update usuarios'
-      'set senha =:psenha'
+      'set senha =:psenha,'
       '    trocar_senha =:ptrocar_senha'
       'where id =:pid')
     ParamData = <

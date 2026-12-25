@@ -13,6 +13,7 @@ object FormPrincipal: TFormPrincipal
   FormStyle = fsMDIForm
   Menu = MainMenu1
   WindowState = wsMaximized
+  OnActivate = FormActivate
   OnShow = FormShow
   TextHeight = 21
   object imPrincipal: TImage
@@ -7904,6 +7905,11 @@ object FormPrincipal: TFormPrincipal
       object N1: TMenuItem
         Caption = '-'
       end
+      object mnuTrocarSenha: TMenuItem
+        Caption = '&Trocar senha'
+        ImageIndex = 20
+        OnClick = mnuTrocarSenhaClick
+      end
       object mnuLogout: TMenuItem
         Bitmap.Data = {
           36100000424D3610000000000000360000002800000020000000200000000100
@@ -8037,11 +8043,12 @@ object FormPrincipal: TFormPrincipal
           0000000000000000000000000000000000000000000000000000000000000000
           0000000000000000000000000000000000000000000000000000}
         Caption = 'Logout'
+        ImageIndex = 8
         OnClick = mnuLogoutClick
       end
       object N2: TMenuItem
         Caption = '&Sair'
-        ImageIndex = 13
+        ImageIndex = 14
         OnClick = N2Click
       end
     end
