@@ -2,7 +2,7 @@ object FormFornecedores: TFormFornecedores
   Left = 0
   Top = 0
   Caption = 'Fornecedores'
-  ClientHeight = 622
+  ClientHeight = 776
   ClientWidth = 938
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
@@ -21,11 +21,12 @@ object FormFornecedores: TFormFornecedores
     Left = 0
     Top = 0
     Width = 938
-    Height = 622
+    Height = 776
     ActivePage = tsListagem
     Align = alClient
     Style = tsFlatButtons
     TabOrder = 0
+    ExplicitHeight = 622
     object tsListagem: TTabSheet
       Caption = 'Listagem'
       object Panel1: TPanel
@@ -91,9 +92,10 @@ object FormFornecedores: TFormFornecedores
         Left = 0
         Top = 161
         Width = 930
-        Height = 428
+        Height = 582
         Align = alClient
         TabOrder = 1
+        ExplicitHeight = 428
         object cxGrid1DBTableView1: TcxGridDBTableView
           OnDblClick = cxGrid1DBTableView1DblClick
           DataController.DataSource = DSFornecedore
@@ -238,12 +240,13 @@ object FormFornecedores: TFormFornecedores
         Left = 0
         Top = 58
         Width = 930
-        Height = 531
+        Height = 685
         Align = alClient
         TabOrder = 0
+        ExplicitHeight = 531
         object Label2: TLabel
-          Left = 82
-          Top = 40
+          Left = 34
+          Top = 16
           Width = 18
           Height = 17
           Caption = 'ID:'
@@ -255,8 +258,8 @@ object FormFornecedores: TFormFornecedores
           ParentFont = False
         end
         object lblId: TLabel
-          Left = 106
-          Top = 40
+          Left = 58
+          Top = 16
           Width = 4
           Height = 17
           Font.Charset = DEFAULT_CHARSET
@@ -267,8 +270,8 @@ object FormFornecedores: TFormFornecedores
           ParentFont = False
         end
         object Label3: TLabel
-          Left = 40
-          Top = 109
+          Left = 34
+          Top = 102
           Width = 64
           Height = 17
           Caption = 'CPF/CNPJ:'
@@ -280,8 +283,8 @@ object FormFornecedores: TFormFornecedores
           ParentFont = False
         end
         object Label4: TLabel
-          Left = 58
-          Top = 156
+          Left = 193
+          Top = 102
           Width = 41
           Height = 17
           Caption = 'Nome:'
@@ -293,8 +296,8 @@ object FormFornecedores: TFormFornecedores
           ParentFont = False
         end
         object Label5: TLabel
-          Left = 24
-          Top = 204
+          Left = 34
+          Top = 164
           Width = 72
           Height = 17
           Caption = 'Logradouro'
@@ -306,8 +309,8 @@ object FormFornecedores: TFormFornecedores
           ParentFont = False
         end
         object Label6: TLabel
-          Left = 46
-          Top = 252
+          Left = 368
+          Top = 164
           Width = 54
           Height = 17
           Caption = 'N'#250'mero:'
@@ -319,8 +322,8 @@ object FormFornecedores: TFormFornecedores
           ParentFont = False
         end
         object Label7: TLabel
-          Left = 59
-          Top = 300
+          Left = 485
+          Top = 164
           Width = 41
           Height = 17
           Caption = 'Bairro:'
@@ -332,8 +335,8 @@ object FormFornecedores: TFormFornecedores
           ParentFont = False
         end
         object Label8: TLabel
-          Left = 72
-          Top = 341
+          Left = 736
+          Top = 164
           Width = 27
           Height = 17
           Caption = 'CEP:'
@@ -345,8 +348,8 @@ object FormFornecedores: TFormFornecedores
           ParentFont = False
         end
         object Label9: TLabel
-          Left = 54
-          Top = 388
+          Left = 34
+          Top = 221
           Width = 46
           Height = 17
           Caption = 'Cidade:'
@@ -358,8 +361,8 @@ object FormFornecedores: TFormFornecedores
           ParentFont = False
         end
         object Label10: TLabel
-          Left = 77
-          Top = 436
+          Left = 368
+          Top = 224
           Width = 20
           Height = 17
           Caption = 'UF:'
@@ -371,8 +374,8 @@ object FormFornecedores: TFormFornecedores
           ParentFont = False
         end
         object Label11: TLabel
-          Left = 1
-          Top = 603
+          Left = 32
+          Top = 397
           Width = 96
           Height = 17
           Caption = 'Cadastrado em:'
@@ -384,8 +387,8 @@ object FormFornecedores: TFormFornecedores
           ParentFont = False
         end
         object Label12: TLabel
-          Left = 56
-          Top = 532
+          Left = 32
+          Top = 287
           Width = 43
           Height = 17
           Caption = 'E-mail:'
@@ -397,8 +400,8 @@ object FormFornecedores: TFormFornecedores
           ParentFont = False
         end
         object Label13: TLabel
-          Left = 43
-          Top = 572
+          Left = 368
+          Top = 287
           Width = 57
           Height = 17
           Caption = 'Telefone:'
@@ -410,8 +413,8 @@ object FormFornecedores: TFormFornecedores
           ParentFont = False
         end
         object Label16: TLabel
-          Left = 26
-          Top = 72
+          Left = 34
+          Top = 49
           Width = 78
           Height = 17
           Caption = 'Tipo pessoa:'
@@ -423,8 +426,8 @@ object FormFornecedores: TFormFornecedores
           ParentFont = False
         end
         object edtDocumento: TMaskEdit
-          Left = 112
-          Top = 106
+          Left = 32
+          Top = 125
           Width = 155
           Height = 25
           CharCase = ecUpperCase
@@ -434,40 +437,40 @@ object FormFornecedores: TFormFornecedores
           Text = ''
         end
         object edtNome: TEdit
-          Left = 112
-          Top = 152
-          Width = 529
+          Left = 193
+          Top = 125
+          Width = 352
           Height = 25
           CharCase = ecUpperCase
           TabOrder = 1
         end
         object edtLog: TEdit
-          Left = 112
-          Top = 200
-          Width = 729
+          Left = 32
+          Top = 187
+          Width = 321
           Height = 25
           CharCase = ecUpperCase
           TabOrder = 2
         end
         object edtNumero: TEdit
-          Left = 112
-          Top = 248
-          Width = 145
+          Left = 368
+          Top = 187
+          Width = 105
           Height = 25
           CharCase = ecUpperCase
           TabOrder = 3
         end
         object edtBairro: TEdit
-          Left = 112
-          Top = 296
-          Width = 433
+          Left = 485
+          Top = 187
+          Width = 242
           Height = 25
           CharCase = ecUpperCase
           TabOrder = 4
         end
         object edtCep: TMaskEdit
-          Left = 112
-          Top = 338
+          Left = 736
+          Top = 187
           Width = 89
           Height = 25
           EditMask = '00000-000;0;_'
@@ -476,16 +479,16 @@ object FormFornecedores: TFormFornecedores
           Text = ''
         end
         object edtCidade: TEdit
-          Left = 112
-          Top = 385
-          Width = 433
+          Left = 32
+          Top = 246
+          Width = 289
           Height = 25
           CharCase = ecUpperCase
           TabOrder = 6
         end
         object cbEstado: TComboBox
-          Left = 112
-          Top = 432
+          Left = 368
+          Top = 246
           Width = 57
           Height = 25
           ItemIndex = 3
@@ -521,8 +524,8 @@ object FormFornecedores: TFormFornecedores
             'TO')
         end
         object edtDataCadastro: TDateTimePicker
-          Left = 112
-          Top = 599
+          Left = 32
+          Top = 423
           Width = 161
           Height = 25
           Date = 46347.00000000000000000
@@ -533,8 +536,8 @@ object FormFornecedores: TFormFornecedores
           TabOrder = 8
         end
         object chAtivo: TCheckBox
-          Left = 61
-          Top = 488
+          Left = 34
+          Top = 355
           Width = 68
           Height = 17
           Alignment = taLeftJustify
@@ -550,22 +553,22 @@ object FormFornecedores: TFormFornecedores
           TabOrder = 9
         end
         object edtEmail: TEdit
-          Left = 112
-          Top = 529
-          Width = 513
+          Left = 32
+          Top = 310
+          Width = 321
           Height = 25
           TabOrder = 10
         end
         object edtTelefone: TEdit
-          Left = 112
-          Top = 569
-          Width = 225
+          Left = 368
+          Top = 310
+          Width = 158
           Height = 25
           CharCase = ecUpperCase
           TabOrder = 11
         end
         object rbFisica: TRadioButton
-          Left = 112
+          Left = 34
           Top = 72
           Width = 57
           Height = 17
@@ -576,7 +579,7 @@ object FormFornecedores: TFormFornecedores
           OnClick = rbFisicaClick
         end
         object rbJuridica: TRadioButton
-          Left = 192
+          Left = 114
           Top = 72
           Width = 73
           Height = 17
@@ -746,8 +749,8 @@ object FormFornecedores: TFormFornecedores
         ParamType = ptInput
         Value = Null
       end>
-    Left = 220
-    Top = 318
+    Left = 316
+    Top = 150
   end
   object updaSQL: TFDCommand
     Connection = DMPrincipal.ConPostgres
@@ -845,8 +848,8 @@ object FormFornecedores: TFormFornecedores
         ParamType = ptInput
         Value = Null
       end>
-    Left = 292
-    Top = 318
+    Left = 396
+    Top = 166
   end
   object QFornecedores: TFDQuery
     Connection = DMPrincipal.ConPostgres
@@ -860,8 +863,8 @@ object FormFornecedores: TFormFornecedores
       '  and (nome like :pnome or :pnome is null)'
       '  and (ativo =:pativo or :pativo is null)'
       'order by nome')
-    Left = 396
-    Top = 342
+    Left = 492
+    Top = 142
     ParamData = <
       item
         Name = 'PDOCUMENTO'
@@ -884,7 +887,7 @@ object FormFornecedores: TFormFornecedores
   end
   object DSFornecedore: TDataSource
     DataSet = QFornecedores
-    Left = 468
-    Top = 342
+    Left = 620
+    Top = 150
   end
 end

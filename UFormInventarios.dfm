@@ -353,10 +353,6 @@ object FormInventarios: TFormInventarios
             OptionsData.Editing = False
             OptionsData.Inserting = False
             OptionsView.GroupByBox = False
-            object cxGridDBTableView1codigo_produto: TcxGridDBColumn
-              Caption = 'C'#243'digo interno do produto'
-              DataBinding.FieldName = 'codigo_produto'
-            end
             object cxGridDBTableView1produto: TcxGridDBColumn
               Caption = 'Descri'#231#227'o do produto'
               DataBinding.FieldName = 'produto'
@@ -365,12 +361,12 @@ object FormInventarios: TFormInventarios
             object cxGridDBTableView1fornecedor: TcxGridDBColumn
               Caption = 'Fornecedor'
               DataBinding.FieldName = 'fornecedor'
-              Width = 400
+              Width = 269
             end
             object cxGridDBTableView1marca: TcxGridDBColumn
               Caption = 'Marca'
               DataBinding.FieldName = 'marca'
-              Width = 400
+              Width = 210
             end
             object cxGridDBTableView1qtd: TcxGridDBColumn
               Caption = 'Quantidade'
@@ -602,32 +598,26 @@ object FormInventarios: TFormInventarios
           OptionsData.Inserting = False
           OptionsView.GroupByBox = False
           OptionsView.Indicator = True
-          object grideTempproduto_id: TcxGridDBColumn
-            Caption = 'C'#243'digo produto'
-            DataBinding.FieldName = 'produto_id'
-            PropertiesClassName = 'TcxLabelProperties'
-            Options.Editing = False
-          end
           object grideTempdescricao: TcxGridDBColumn
             Caption = 'Descri'#231#227'o'
             DataBinding.FieldName = 'descricao'
             PropertiesClassName = 'TcxLabelProperties'
             Options.Editing = False
-            Width = 400
+            Width = 383
           end
           object grideTempfornecedor: TcxGridDBColumn
             Caption = 'Fornecedor'
             DataBinding.FieldName = 'fornecedor'
             PropertiesClassName = 'TcxLabelProperties'
             Options.Editing = False
-            Width = 400
+            Width = 215
           end
           object grideTempmarca: TcxGridDBColumn
             Caption = 'Marca'
             DataBinding.FieldName = 'marca'
             PropertiesClassName = 'TcxLabelProperties'
             Options.Editing = False
-            Width = 400
+            Width = 149
           end
           object grideTempqtd: TcxGridDBColumn
             Caption = 'Quantidade'
@@ -683,24 +673,20 @@ object FormInventarios: TFormInventarios
           OptionsData.Inserting = False
           OptionsView.GroupByBox = False
           OptionsView.Indicator = True
-          object cxGridDBTableView2id: TcxGridDBColumn
-            Caption = 'C'#243'digo interno produto'
-            DataBinding.FieldName = 'id'
-          end
           object cxGridDBTableView2descricao: TcxGridDBColumn
             Caption = 'Descri'#231#227'o'
             DataBinding.FieldName = 'descricao'
-            Width = 400
+            Width = 386
           end
           object cxGridDBTableView2forncedor: TcxGridDBColumn
             Caption = 'Fornecedor'
             DataBinding.FieldName = 'fornecedor'
-            Width = 400
+            Width = 218
           end
           object cxGridDBTableView2marca: TcxGridDBColumn
             Caption = 'Marca'
             DataBinding.FieldName = 'marca'
-            Width = 400
+            Width = 147
           end
           object cxGridDBTableView2qtd_estoque: TcxGridDBColumn
             Caption = 'Estoque'
@@ -710,7 +696,7 @@ object FormInventarios: TFormInventarios
           object cxGridDBTableView2qtd_estoque_minimo: TcxGridDBColumn
             Caption = 'Estoque m'#237'nimo'
             DataBinding.FieldName = 'qtd_estoque_minimo'
-            Width = 90
+            Width = 114
           end
         end
         object cxGridLevel2: TcxGridLevel

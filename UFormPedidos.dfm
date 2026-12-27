@@ -23,7 +23,7 @@
     Top = 0
     Width = 1319
     Height = 809
-    ActivePage = tsListagem
+    ActivePage = tsPedido
     Align = alClient
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
@@ -38,52 +38,52 @@
       Caption = 'Pedido'
       object Label2: TLabel
         Left = 56
-        Top = 532
-        Width = 95
-        Height = 25
+        Top = 508
+        Width = 69
+        Height = 17
         Caption = 'Total itens:'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
-        Font.Height = -19
+        Font.Height = -13
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
       end
       object Label3: TLabel
         Left = 62
-        Top = 577
-        Width = 89
-        Height = 25
+        Top = 553
+        Width = 62
+        Height = 17
         Caption = 'Desconto:'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
-        Font.Height = -19
+        Font.Height = -13
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
       end
       object Label4: TLabel
         Left = 78
-        Top = 620
-        Width = 73
-        Height = 25
+        Top = 596
+        Width = 51
+        Height = 17
         Caption = 'L'#237'quido:'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
-        Font.Height = -19
+        Font.Height = -13
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
         ParentFont = False
       end
       object Shape1: TShape
         Left = 16
-        Top = 512
+        Top = 496
         Width = 361
         Height = 1
       end
       object Observação: TLabel
-        Left = 440
-        Top = 512
+        Left = 392
+        Top = 488
         Width = 76
         Height = 17
         Caption = 'Observa'#231#227'o:'
@@ -1147,7 +1147,6 @@
           Images = DMPrincipal.ImageList
           TabOrder = 0
           OnClick = btFecharPagarClick
-          ExplicitLeft = 104
         end
         object btSalvar: TBitBtn
           Left = 2
@@ -1574,7 +1573,7 @@
       end
       object Panel9: TPanel
         Left = 0
-        Top = 320
+        Top = 308
         Width = 1311
         Height = 25
         Align = alTop
@@ -1588,10 +1587,11 @@
         ParentBackground = False
         ParentFont = False
         TabOrder = 4
+        ExplicitTop = 320
       end
       object gridTemp: TcxGrid
         Left = 0
-        Top = 345
+        Top = 333
         Width = 1311
         Height = 144
         Align = alTop
@@ -1602,6 +1602,7 @@
         Font.Style = []
         ParentFont = False
         TabOrder = 5
+        ExplicitTop = 345
         object grideTemp: TcxGridDBTableView
           DataController.DataSource = dstempProdutos
           OptionsData.CancelOnExit = False
@@ -1656,8 +1657,8 @@
         end
       end
       object edtTotalItens: TcxCurrencyEdit
-        Left = 192
-        Top = 531
+        Left = 144
+        Top = 507
         TabStop = False
         BeepOnEnter = False
         ParentFont = False
@@ -1665,7 +1666,7 @@
         Properties.ReadOnly = True
         Style.Font.Charset = DEFAULT_CHARSET
         Style.Font.Color = clWindowText
-        Style.Font.Height = -16
+        Style.Font.Height = -13
         Style.Font.Name = 'Segoe UI'
         Style.Font.Style = []
         Style.IsFontAssigned = True
@@ -1673,14 +1674,14 @@
         Width = 153
       end
       object edtDesconto: TcxCurrencyEdit
-        Left = 192
-        Top = 573
+        Left = 144
+        Top = 549
         ParentFont = False
         Properties.Alignment.Horz = taRightJustify
         Properties.OnEditValueChanged = edtDescontoPropertiesEditValueChanged
         Style.Font.Charset = DEFAULT_CHARSET
         Style.Font.Color = clWindowText
-        Style.Font.Height = -16
+        Style.Font.Height = -13
         Style.Font.Name = 'Segoe UI'
         Style.Font.Style = []
         Style.IsFontAssigned = True
@@ -1688,8 +1689,8 @@
         Width = 153
       end
       object edtLiquido: TcxCurrencyEdit
-        Left = 192
-        Top = 618
+        Left = 144
+        Top = 594
         TabStop = False
         BeepOnEnter = False
         ParentFont = False
@@ -1697,7 +1698,7 @@
         Properties.ReadOnly = True
         Style.Font.Charset = DEFAULT_CHARSET
         Style.Font.Color = clWindowText
-        Style.Font.Height = -16
+        Style.Font.Height = -13
         Style.Font.Name = 'Segoe UI'
         Style.Font.Style = []
         Style.IsFontAssigned = True
@@ -1705,8 +1706,8 @@
         Width = 153
       end
       object mmObservacao: TMemo
-        Left = 440
-        Top = 532
+        Left = 392
+        Top = 508
         Width = 510
         Height = 115
         CharCase = ecUpperCase
@@ -1716,7 +1717,7 @@
         Left = 0
         Top = 302
         Width = 1311
-        Height = 18
+        Height = 6
         Align = alTop
         BevelInner = bvSpace
         BevelOuter = bvLowered
@@ -3731,8 +3732,8 @@
       'inner join status_pedido sp on p.status_id = sp.id'
       'inner join empresa e on p.empresa_id = e.id'
       'where p.id =:pid')
-    Left = 132
-    Top = 709
+    Left = 1044
+    Top = 525
     ParamData = <
       item
         Name = 'PID'
@@ -3923,8 +3924,8 @@
       'left outer join pedido_pagamento pp on p.id = pp.pedido_id'
       'left outer join formas_pagamento fp on pp.pagamento_id = fp.id '
       'where p.id =:pid')
-    Left = 228
-    Top = 669
+    Left = 1028
+    Top = 621
     ParamData = <
       item
         Name = 'PID'
@@ -4025,8 +4026,8 @@
   end
   object DSPedidoPagamento: TDataSource
     DataSet = QPedidoPagamento
-    Left = 348
-    Top = 669
+    Left = 1036
+    Top = 677
   end
   object QFormas: TFDQuery
     Connection = DMPrincipal.ConPostgres
@@ -4183,8 +4184,8 @@
   end
   object DSPedido: TDataSource
     DataSet = qPedido
-    Left = 132
-    Top = 661
+    Left = 980
+    Top = 533
   end
   object QFormasPagtoPedido: TFDQuery
     AfterOpen = QPedidoPagamentoAfterOpen
@@ -4197,8 +4198,8 @@
       'inner join formas_pagamento fp on pp.pagamento_id = fp.id '
       'where pp.pedido_id =:pid'
       'order by 1')
-    Left = 188
-    Top = 597
+    Left = 716
+    Top = 525
     ParamData = <
       item
         Name = 'PID'
@@ -4240,8 +4241,8 @@
   end
   object DSFormasPagtoPedido: TDataSource
     DataSet = QFormasPagtoPedido
-    Left = 300
-    Top = 597
+    Left = 820
+    Top = 525
   end
   object frxPedido: TfrxReport
     Version = '2026.2.4'
@@ -21956,8 +21957,8 @@
         'agamento, pp.valor_pago, fp.descricao pagamento'
       'from pedido_pagamento pp'
       'left outer join formas_pagamento fp on pp.pagamento_id = fp.id')
-    Left = 36
-    Top = 677
+    Left = 884
+    Top = 525
     object QPagamentoSubPedidodata_prevista: TDateField
       FieldName = 'data_prevista'
       Origin = 'data_prevista'

@@ -8,16 +8,16 @@ object FormClientes: TFormClientes
   Color = clBtnFace
   CustomTitleBar.Enabled = True
   CustomTitleBar.Height = 31
-  CustomTitleBar.BackgroundColor = 3310387
+  CustomTitleBar.BackgroundColor = 13530645
   CustomTitleBar.ForegroundColor = clWhite
   CustomTitleBar.InactiveBackgroundColor = clWhite
   CustomTitleBar.InactiveForegroundColor = 10066329
   CustomTitleBar.ButtonForegroundColor = clWhite
-  CustomTitleBar.ButtonBackgroundColor = 3310387
+  CustomTitleBar.ButtonBackgroundColor = 13530645
   CustomTitleBar.ButtonHoverForegroundColor = clWhite
-  CustomTitleBar.ButtonHoverBackgroundColor = 4104766
+  CustomTitleBar.ButtonHoverBackgroundColor = 15306022
   CustomTitleBar.ButtonPressedForegroundColor = 65793
-  CustomTitleBar.ButtonPressedBackgroundColor = 6275423
+  CustomTitleBar.ButtonPressedBackgroundColor = 15641696
   CustomTitleBar.ButtonInactiveForegroundColor = 10066329
   CustomTitleBar.ButtonInactiveBackgroundColor = clWhite
   Font.Charset = DEFAULT_CHARSET
@@ -262,8 +262,8 @@ object FormClientes: TFormClientes
         Align = alClient
         TabOrder = 0
         object Label2: TLabel
-          Left = 82
-          Top = 40
+          Left = 42
+          Top = 16
           Width = 18
           Height = 17
           Caption = 'ID:'
@@ -275,8 +275,8 @@ object FormClientes: TFormClientes
           ParentFont = False
         end
         object lblId: TLabel
-          Left = 106
-          Top = 40
+          Left = 66
+          Top = 16
           Width = 4
           Height = 17
           Font.Charset = DEFAULT_CHARSET
@@ -300,8 +300,8 @@ object FormClientes: TFormClientes
           ParentFont = False
         end
         object Label4: TLabel
-          Left = 58
-          Top = 156
+          Left = 232
+          Top = 109
           Width = 41
           Height = 17
           Caption = 'Nome:'
@@ -313,8 +313,8 @@ object FormClientes: TFormClientes
           ParentFont = False
         end
         object Label5: TLabel
-          Left = 24
-          Top = 204
+          Left = 40
+          Top = 163
           Width = 72
           Height = 17
           Caption = 'Logradouro'
@@ -326,8 +326,8 @@ object FormClientes: TFormClientes
           ParentFont = False
         end
         object Label6: TLabel
-          Left = 46
-          Top = 252
+          Left = 436
+          Top = 163
           Width = 54
           Height = 17
           Caption = 'N'#250'mero:'
@@ -339,8 +339,8 @@ object FormClientes: TFormClientes
           ParentFont = False
         end
         object Label7: TLabel
-          Left = 59
-          Top = 300
+          Left = 590
+          Top = 163
           Width = 41
           Height = 17
           Caption = 'Bairro:'
@@ -352,8 +352,8 @@ object FormClientes: TFormClientes
           ParentFont = False
         end
         object Label8: TLabel
-          Left = 72
-          Top = 341
+          Left = 824
+          Top = 163
           Width = 27
           Height = 17
           Caption = 'CEP:'
@@ -365,8 +365,8 @@ object FormClientes: TFormClientes
           ParentFont = False
         end
         object Label9: TLabel
-          Left = 54
-          Top = 388
+          Left = 40
+          Top = 220
           Width = 46
           Height = 17
           Caption = 'Cidade:'
@@ -378,8 +378,8 @@ object FormClientes: TFormClientes
           ParentFont = False
         end
         object Label10: TLabel
-          Left = 77
-          Top = 436
+          Left = 336
+          Top = 220
           Width = 20
           Height = 17
           Caption = 'UF:'
@@ -391,8 +391,8 @@ object FormClientes: TFormClientes
           ParentFont = False
         end
         object Label11: TLabel
-          Left = 1
-          Top = 603
+          Left = 40
+          Top = 371
           Width = 96
           Height = 17
           Caption = 'Cadastrado em:'
@@ -404,8 +404,8 @@ object FormClientes: TFormClientes
           ParentFont = False
         end
         object Label12: TLabel
-          Left = 56
-          Top = 532
+          Left = 40
+          Top = 274
           Width = 43
           Height = 17
           Caption = 'E-mail:'
@@ -417,8 +417,8 @@ object FormClientes: TFormClientes
           ParentFont = False
         end
         object Label13: TLabel
-          Left = 43
-          Top = 572
+          Left = 584
+          Top = 274
           Width = 57
           Height = 17
           Caption = 'Telefone:'
@@ -430,8 +430,8 @@ object FormClientes: TFormClientes
           ParentFont = False
         end
         object Label16: TLabel
-          Left = 26
-          Top = 72
+          Left = 40
+          Top = 49
           Width = 78
           Height = 17
           Caption = 'Tipo pessoa:'
@@ -443,73 +443,73 @@ object FormClientes: TFormClientes
           ParentFont = False
         end
         object edtDocumento: TMaskEdit
-          Left = 112
-          Top = 106
+          Left = 40
+          Top = 132
           Width = 155
           Height = 25
           CharCase = ecUpperCase
           EditMask = '999.999.999-99;0;_'
           MaxLength = 14
-          TabOrder = 0
+          TabOrder = 2
           Text = ''
         end
         object edtNome: TEdit
-          Left = 112
-          Top = 152
-          Width = 529
-          Height = 25
-          CharCase = ecUpperCase
-          TabOrder = 1
-        end
-        object edtLog: TEdit
-          Left = 112
-          Top = 200
-          Width = 729
-          Height = 25
-          CharCase = ecUpperCase
-          TabOrder = 2
-        end
-        object edtNumero: TEdit
-          Left = 112
-          Top = 248
-          Width = 145
+          Left = 232
+          Top = 132
+          Width = 361
           Height = 25
           CharCase = ecUpperCase
           TabOrder = 3
         end
-        object edtBairro: TEdit
-          Left = 112
-          Top = 296
-          Width = 433
+        object edtLog: TEdit
+          Left = 40
+          Top = 186
+          Width = 385
           Height = 25
           CharCase = ecUpperCase
           TabOrder = 4
         end
-        object edtCep: TMaskEdit
-          Left = 112
-          Top = 338
-          Width = 89
+        object edtNumero: TEdit
+          Left = 435
+          Top = 186
+          Width = 145
           Height = 25
-          EditMask = '00000-000;0;_'
-          MaxLength = 9
+          CharCase = ecUpperCase
           TabOrder = 5
-          Text = ''
         end
-        object edtCidade: TEdit
-          Left = 112
-          Top = 385
-          Width = 433
+        object edtBairro: TEdit
+          Left = 590
+          Top = 186
+          Width = 225
           Height = 25
           CharCase = ecUpperCase
           TabOrder = 6
         end
+        object edtCep: TMaskEdit
+          Left = 824
+          Top = 186
+          Width = 89
+          Height = 25
+          EditMask = '00000-000;0;_'
+          MaxLength = 9
+          TabOrder = 7
+          Text = ''
+        end
+        object edtCidade: TEdit
+          Left = 40
+          Top = 243
+          Width = 265
+          Height = 25
+          CharCase = ecUpperCase
+          TabOrder = 8
+        end
         object cbEstado: TComboBox
-          Left = 112
-          Top = 432
+          Left = 336
+          Top = 243
           Width = 57
           Height = 25
           ItemIndex = 3
-          TabOrder = 7
+          TabOrder = 9
           Text = 'AM'
           Items.Strings = (
             'AC'
@@ -541,8 +541,8 @@ object FormClientes: TFormClientes
             'TO')
         end
         object edtDataCadastro: TDateTimePicker
-          Left = 112
-          Top = 599
+          Left = 40
+          Top = 394
           Width = 161
           Height = 25
           Date = 46347.00000000000000000
@@ -550,11 +550,11 @@ object FormClientes: TFormClientes
           Time = 46347.00000000000000000
           DateMode = dmUpDown
           Enabled = False
-          TabOrder = 8
+          TabOrder = 13
         end
         object chAtivo: TCheckBox
-          Left = 61
-          Top = 488
+          Left = 40
+          Top = 336
           Width = 68
           Height = 17
           Alignment = taLeftJustify
@@ -567,41 +567,41 @@ object FormClientes: TFormClientes
           Font.Style = [fsBold]
           ParentFont = False
           State = cbChecked
-          TabOrder = 9
+          TabOrder = 12
         end
         object edtEmail: TEdit
-          Left = 112
-          Top = 529
-          Width = 513
+          Left = 40
+          Top = 297
+          Width = 401
           Height = 25
           TabOrder = 10
         end
         object edtTelefone: TEdit
-          Left = 112
-          Top = 569
-          Width = 225
+          Left = 584
+          Top = 297
+          Width = 145
           Height = 25
           CharCase = ecUpperCase
           TabOrder = 11
         end
         object rbFisica: TRadioButton
-          Left = 112
+          Left = 40
           Top = 72
           Width = 57
           Height = 17
           Caption = 'F'#237'sica'
           Checked = True
-          TabOrder = 12
+          TabOrder = 0
           TabStop = True
           OnClick = rbFisicaClick
         end
         object rbJuridica: TRadioButton
-          Left = 192
+          Left = 120
           Top = 72
           Width = 73
           Height = 17
           Caption = 'Jur'#237'dica'
-          TabOrder = 13
+          TabOrder = 1
           OnClick = rbJuridicaClick
         end
       end
@@ -690,7 +690,7 @@ object FormClientes: TFormClientes
   object DSClientes: TDataSource
     DataSet = QClientes
     Left = 452
-    Top = 342
+    Top = 398
   end
   object QClientes: TFDQuery
     Connection = DMPrincipal.ConPostgres
@@ -705,7 +705,7 @@ object FormClientes: TFormClientes
       '  and (ativo =:pativo or :pativo is null)'
       'order by nome')
     Left = 396
-    Top = 342
+    Top = 406
     ParamData = <
       item
         Name = 'PDOCUMENTO'
@@ -817,8 +817,8 @@ object FormClientes: TFormClientes
         ParamType = ptInput
         Value = Null
       end>
-    Left = 220
-    Top = 318
+    Left = 188
+    Top = 406
   end
   object updaSQL: TFDCommand
     Connection = DMPrincipal.ConPostgres
@@ -916,7 +916,7 @@ object FormClientes: TFormClientes
         ParamType = ptInput
         Value = Null
       end>
-    Left = 292
-    Top = 318
+    Left = 284
+    Top = 398
   end
 end

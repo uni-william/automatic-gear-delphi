@@ -67,7 +67,6 @@ type
     cxGridDBTableView1: TcxGridDBTableView;
     cxGridLevel1: TcxGridLevel;
     QInventarioDetalhecodigo_produto: TGuidField;
-    cxGridDBTableView1codigo_produto: TcxGridDBColumn;
     cxGridDBTableView1produto: TcxGridDBColumn;
     cxGridDBTableView1fornecedor: TcxGridDBColumn;
     cxGridDBTableView1marca: TcxGridDBColumn;
@@ -107,13 +106,11 @@ type
     QProdutosqtd_estoque: TIntegerField;
     QProdutosqtd_estoque_minimo: TIntegerField;
     QProdutosativo: TBooleanField;
-    cxGridDBTableView2id: TcxGridDBColumn;
     cxGridDBTableView2descricao: TcxGridDBColumn;
     cxGridDBTableView2forncedor: TcxGridDBColumn;
     cxGridDBTableView2marca: TcxGridDBColumn;
     cxGridDBTableView2qtd_estoque: TcxGridDBColumn;
     cxGridDBTableView2qtd_estoque_minimo: TcxGridDBColumn;
-    grideTempproduto_id: TcxGridDBColumn;
     grideTempdescricao: TcxGridDBColumn;
     grideTempfornecedor: TcxGridDBColumn;
     grideTempmarca: TcxGridDBColumn;
